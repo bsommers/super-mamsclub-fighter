@@ -76,6 +76,7 @@ function fighter(p) {
     super: p.super(H),
     throw: { range: p.throwRange ?? 35, damage: p.throwDamage ?? 120, pose: 'grab' },
   };
+  if (p.tweak) p.tweak(def, H); // per-fighter matchup tuning on top of the template
   return def;
 }
 const proj = (speed, kind, H, o = {}) => ({ speed, life: o.life ?? 110, w: o.w ?? 36, h: o.h ?? 30, y: o.y ?? round(H * 0.6), kind, x: o.x ?? 50, ...(o.vy ? { vy: o.vy } : {}), ...(o.gravity ? { gravity: o.gravity } : {}), ...(o.hits ? { hits: o.hits } : {}) });
@@ -109,9 +110,10 @@ const DEFS = [
   }),
   fighter({
     id: 'super-colby', name: 'Super Colby', title: 'The Top-Shelf Tabby', color: '#e8a23a', height: 1.25, width: 58, home: 'rafters-rooftop',
-    style: 'aerial', health: 1000, walkF: 3.4, jumpV: 15.5, gravity: 0.78, jumpH: 4.2,
+    style: 'aerial', health: 1000,
+    tweak: (d, H) => { d.hurtbox.air = [box(-d.pushbox.w / 2, H * 0.2, d.pushbox.w, H * 0.6)]; }, walkF: 3.4, jumpV: 15.5, gravity: 0.78, jumpH: 4.2,
     bio: 'Insists he can fly. Technically he falls with great confidence. Sleeps on the highest pallet in the store.',
-    normals: { speed: -1, reach: 0.95, names: { 'jhk': 'Pallet Pounce', '2hp': 'Scratching Post' } },
+    normals: { speed: -1, reach: 1.0, names: { 'jhk': 'Pallet Pounce', '2hp': 'Scratching Post' } },
     specials: (H) => [
       { command: '236P', move: mv('colby.hairball', 'Hairball Hover', 'projectile', 14, 2, 24, 55, { chip: 11, projectile: proj(5, 'hairball', H, { life: 140 }) }) },
       { command: '214K', move: mv('colby.ceiling', 'Ceiling Cat Drop', 'divekick', 5, 24, 6, 75, { air: true, level: 'overhead', chip: 10, motion: [{ from: 5, to: 5, vx: 7, vy: -8 }, { from: 6, to: 30, vx: 7 }], hitbox: box(0, -0.25 * H, 60, 0.5 * H) }) },
@@ -158,16 +160,16 @@ const DEFS = [
   }),
   fighter({
     id: 'toilet-hat', name: 'Toilet Hat', title: 'Sovereign of Aisle Two-Ply', color: '#e9eef2', height: 1.8, width: 84, home: 'tire-shop',
-    style: 'grappler', health: 1080, walkF: 2.6, walkB: 2.2, jumpV: 12.5, jumpH: 3.3, gravity: 0.74, weight: 1.3, throwRange: 45, throwDamage: 120, stunMax: 600,
+    style: 'grappler', health: 1190, walkF: 2.6, walkB: 2.2, jumpV: 12.5, jumpH: 3.3, gravity: 0.74, weight: 1.3, throwRange: 45, throwDamage: 110, stunMax: 600,
     bio: 'Wears the bulk 48-pack as a crown and the plunger as a sceptre. Will not be flushed. Will flush you.',
-    normals: { speed: 1, power: 1.0, names: { '5hp': 'Porcelain Palm', '2hk': 'Bath Mat Slide', '5hk': 'Bowl Brush Boot' } },
+    normals: { speed: 1, power: 1.08, names: { '5hp': 'Porcelain Palm', '2hk': 'Bath Mat Slide', '5hk': 'Bowl Brush Boot' } },
     specials: (H) => [
-      { command: '63214P', move: mv('toilet.plunger', 'Plunger Pull', 'grab', 4, 2, 34, 0, { grab: { range: 45, damage: 180, hold: 20 }, meterGain: 60 }) },
+      { command: '63214P', move: mv('toilet.plunger', 'Plunger Pull', 'grab', 4, 2, 34, 0, { grab: { range: 35, damage: 155, hold: 20 }, meterGain: 60 }) },
       { command: '41236K', move: mv('toilet.flush', 'Flush Rush', 'dashAttack', 10, 8, 22, 110, { chip: 18, knockdown: true, motion: dash(4, 18, 7.5), hitbox: box(5, 0.2 * H, 75, 0.6 * H) }) },
-      { command: '22P', move: mv('toilet.press', 'Porcelain Press', 'slam', 18, 4, 20, 120, { level: 'overhead', chip: 20, knockdown: true, motion: [{ from: 3, to: 18, vx: 3, vy: 8 }], hitbox: box(0, -10, 80, 0.6 * H) }) },
+      { command: '22P', move: mv('toilet.press', 'Porcelain Press', 'slam', 20, 4, 22, 100, { level: 'overhead', chip: 16, knockdown: true, motion: [{ from: 3, to: 18, vx: 3, vy: 8 }], hitbox: box(0, -10, 80, 0.6 * H) }) },
       { command: '623P', move: mv('toilet.lid', 'Lid Flip', 'risingAttack', 5, 8, 26, 105, { chip: 16, invuln: [1, 6], motion: rise(3, 6, 10), launch: { vx: 2, vy: 9 }, hitbox: box(0, 0.3 * H, 70, H) }) },
     ],
-    super: () => ({ command: '236236P', move: mv('toilet.royalflush', 'Royal Flush', 'super', 5, 3, 40, 0, { strength: 'super', invuln: [1, 6], grab: { range: 90, damage: 380, hold: 40 }, meterGain: 0 }) }),
+    super: () => ({ command: '236236P', move: mv('toilet.royalflush', 'Royal Flush', 'super', 5, 3, 40, 0, { strength: 'super', invuln: [1, 6], grab: { range: 70, damage: 320, hold: 40 }, meterGain: 0 }) }),
   }),
   fighter({
     id: 'fencing-ferret', name: 'Fencing Ferret', title: 'The Price-Tag Duelist', color: '#9b6b43', height: 1.2, width: 54, home: 'christmas-trees',
@@ -195,11 +197,12 @@ const DEFS = [
   }),
   fighter({
     id: 'tripper-dipper', name: 'Tripper Dipper', title: 'The Glow-Ring Avenger', color: '#2fa84f', height: 1.3, width: 58, home: 'rafters-rooftop',
-    style: 'charge', health: 1030, walkF: 3.3, walkB: 3.0,
+    style: 'charge', health: 1000, walkF: 3.3, walkB: 3.0,
+    tweak: (d) => { const k = d.normals.stand.hk; k.damage = 90; k.recovery += 4; k.meterGain = 80; }, // the spin kick carried too many matchups
     bio: 'A masked tabby who patrols the rafters with a glowing ring he swears he did not buy in the toy aisle.',
-    normals: { reach: 1.05, power: 1.05, names: { '5hk': 'Mask Spin Kick', '2hk': 'Domino Drop' } },
+    normals: { reach: 1.05, power: 1.02, names: { '5hk': 'Mask Spin Kick', '2hk': 'Domino Drop' } },
     specials: (H) => [
-      { command: '[4]6P', move: mv('tripper.ring', 'Ring Toss', 'projectile', 10, 2, 22, 60, { chip: 12, projectile: proj(8, 'ring', H) }) },
+      { command: '[4]6P', move: mv('tripper.ring', 'Ring Toss', 'projectile', 10, 2, 20, 65, { chip: 13, projectile: proj(9, 'ring', H) }) },
       { command: '[2]8K', move: mv('tripper.flip', 'Dipper Flip', 'risingAttack', 5, 10, 26, 90, { chip: 14, invuln: [1, 5], motion: rise(3, 6, 12, 2), launch: { vx: 2, vy: 9 }, hitbox: box(-5, 0.3 * H, 70, H) }) },
       { command: '[4]6K', move: mv('tripper.tumble', 'Tabby Tumble', 'dashAttack', 8, 10, 18, 80, { level: 'low', chip: 12, motion: dash(3, 18, 8), hitbox: box(5, 0, 70, 0.4 * H) }) },
     ],
@@ -207,7 +210,8 @@ const DEFS = [
   }),
   fighter({
     id: 'jesse', name: 'Jesse', title: 'The Ghost of Aisle Thirteen', color: '#8fd3c8', height: 2.6, width: 92, home: 'christmas-trees', unlock: 'boss',
-    style: 'boss', health: 1050, walkF: 2.8, walkB: 2.4, jumpV: 13, jumpH: 3.4, gravity: 0.66, weight: 1.5, stunMax: 650,
+    style: 'boss', health: 1050, walkF: 2.8,
+    tweak: (d) => { for (const m of Object.values(d.normals.stand)) m.hitbox.y = Math.min(m.hitbox.y, 55); }, walkB: 2.4, jumpV: 13, jumpH: 3.4, gravity: 0.66, weight: 1.5, stunMax: 650,
     bio: 'A giant spectral cat who haunts the seasonal aisle. Knocks things off shelves from the other side.',
     normals: { reach: 1.1, power: 0.92, names: { '5hp': 'Shelf Swipe', '5hk': 'Ectoplasm Stomp', '2hk': 'Phantom Tail' } },
     specials: (H) => [

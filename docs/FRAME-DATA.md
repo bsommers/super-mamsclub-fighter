@@ -216,33 +216,33 @@ Style: archer. Health 990, walk 2.9/2.8, height 1.15 m, throw 120 dmg. Home stag
 
 *Sovereign of Aisle Two-Ply.* Wears the bulk 48-pack as a crown and the plunger as a sceptre. Will not be flushed. Will flush you.
 
-Style: grappler. Health 1080, walk 2.6/2.2, height 1.8 m, throw 120 dmg. Home stage: Tire Center.
+Style: grappler. Health 1190, walk 2.6/2.2, height 1.8 m, throw 110 dmg. Home stage: Tire Center.
 
 | Input | Name | Pose | S | A | R | Damage | Chip | Level | Adv hit | Adv block | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 63214P | Plunger Pull | grab | 4 | 2 | 34 | 180 | 0 | throw | - | - | unblockable grab, range 45 |
+| 63214P | Plunger Pull | grab | 4 | 2 | 34 | 155 | 0 | throw | - | - | unblockable grab, range 35 |
 | 41236K | Flush Rush | dashAttack | 10 | 8 | 22 | 110 | 18 | mid | KD | -13 |  |
-| 22P | Porcelain Press | slam | 18 | 4 | 20 | 120 | 20 | overhead | KD | -7 |  |
+| 22P | Porcelain Press | slam | 20 | 4 | 22 | 100 | 16 | overhead | KD | -9 |  |
 | 623P | Lid Flip | risingAttack | 5 | 8 | 26 | 105 | 16 | mid | KD | -17 | invuln 1-6 |
-| 236236P | Royal Flush | super | 5 | 3 | 40 | 380 | 0 | throw | - | - | unblockable grab, range 90; invuln 1-6 |
-| 5LP | Standing Light Punch | jab | 5 | 2 | 7 | 30 | 0 | high | +5 | +1 | cancel: special |
-| 5MP | Standing Medium Punch | straight | 7 | 3 | 12 | 55 | 0 | mid | +3 | -1 | cancel: special |
-| 5HP | Porcelain Palm | hook | 10 | 4 | 19 | 90 | 0 | mid | -1 | -6 | cancel: special |
-| 5LK | Standing Light Kick | midKick | 6 | 3 | 9 | 35 | 0 | mid | +2 | -2 | cancel: special |
-| 5MK | Standing Medium Kick | highKick | 9 | 3 | 15 | 60 | 0 | high | 0 | -4 |  |
-| 5HK | Bowl Brush Boot | roundhouse | 12 | 4 | 22 | 100 | 0 | mid | -4 | -9 |  |
-| 2LP | Crouching Light Punch | crouchJab | 5 | 2 | 7 | 25 | 0 | mid | +5 | +1 | cancel: special |
-| 2MP | Crouching Medium Punch | crouchPunch | 7 | 3 | 12 | 50 | 0 | mid | +3 | -1 | cancel: special |
-| 2HP | Crouching Heavy Punch | uppercut | 8 | 5 | 22 | 85 | 0 | mid | KD | -10 |  |
-| 2LK | Crouching Light Kick | crouchKick | 6 | 2 | 9 | 25 | 0 | low | +3 | -1 | cancel: special |
-| 2MK | Crouching Medium Kick | lowKick | 8 | 3 | 14 | 50 | 0 | low | +1 | -3 | cancel: special |
-| 2HK | Bath Mat Slide | sweep | 11 | 4 | 24 | 80 | 0 | low | KD | -14 |  |
-| j.LP | Jumping Light Punch | airPunch | 5 | 6 | 4 | 30 | 0 | overhead | +4 | 0 |  |
-| j.MP | Jumping Medium Punch | airPunch | 7 | 5 | 6 | 55 | 0 | overhead | +7 | +3 |  |
-| j.HP | Jumping Heavy Punch | airPunch | 9 | 5 | 8 | 80 | 0 | overhead | +9 | +4 |  |
-| j.LK | Jumping Light Kick | airKick | 5 | 7 | 4 | 32 | 0 | overhead | +3 | -1 |  |
-| j.MK | Jumping Medium Kick | airKick | 7 | 6 | 6 | 55 | 0 | overhead | +6 | +2 |  |
-| j.HK | Jumping Heavy Kick | divekick | 10 | 5 | 8 | 85 | 0 | overhead | +9 | +4 |  |
+| 236236P | Royal Flush | super | 5 | 3 | 40 | 320 | 0 | throw | - | - | unblockable grab, range 70; invuln 1-6 |
+| 5LP | Standing Light Punch | jab | 5 | 2 | 7 | 32 | 0 | high | +5 | +1 | cancel: special |
+| 5MP | Standing Medium Punch | straight | 7 | 3 | 12 | 59 | 0 | mid | +3 | -1 | cancel: special |
+| 5HP | Porcelain Palm | hook | 10 | 4 | 19 | 97 | 0 | mid | -1 | -6 | cancel: special |
+| 5LK | Standing Light Kick | midKick | 6 | 3 | 9 | 38 | 0 | mid | +2 | -2 | cancel: special |
+| 5MK | Standing Medium Kick | highKick | 9 | 3 | 15 | 65 | 0 | high | 0 | -4 |  |
+| 5HK | Bowl Brush Boot | roundhouse | 12 | 4 | 22 | 108 | 0 | mid | -4 | -9 |  |
+| 2LP | Crouching Light Punch | crouchJab | 5 | 2 | 7 | 27 | 0 | mid | +5 | +1 | cancel: special |
+| 2MP | Crouching Medium Punch | crouchPunch | 7 | 3 | 12 | 54 | 0 | mid | +3 | -1 | cancel: special |
+| 2HP | Crouching Heavy Punch | uppercut | 8 | 5 | 22 | 92 | 0 | mid | KD | -10 |  |
+| 2LK | Crouching Light Kick | crouchKick | 6 | 2 | 9 | 27 | 0 | low | +3 | -1 | cancel: special |
+| 2MK | Crouching Medium Kick | lowKick | 8 | 3 | 14 | 54 | 0 | low | +1 | -3 | cancel: special |
+| 2HK | Bath Mat Slide | sweep | 11 | 4 | 24 | 86 | 0 | low | KD | -11 |  |
+| j.LP | Jumping Light Punch | airPunch | 5 | 6 | 4 | 32 | 0 | overhead | +4 | 0 |  |
+| j.MP | Jumping Medium Punch | airPunch | 7 | 5 | 6 | 59 | 0 | overhead | +7 | +3 |  |
+| j.HP | Jumping Heavy Punch | airPunch | 9 | 5 | 8 | 86 | 0 | overhead | +9 | +4 |  |
+| j.LK | Jumping Light Kick | airKick | 5 | 7 | 4 | 35 | 0 | overhead | +3 | -1 |  |
+| j.MK | Jumping Medium Kick | airKick | 7 | 6 | 6 | 59 | 0 | overhead | +6 | +2 |  |
+| j.HK | Jumping Heavy Kick | divekick | 10 | 5 | 8 | 92 | 0 | overhead | +9 | +4 |  |
 
 ## Fencing Ferret (`fencing-ferret`)
 
@@ -310,32 +310,32 @@ Style: power. Health 1050, walk 2.8/2.4, height 1.9 m, throw 120 dmg. Home stage
 
 *The Glow-Ring Avenger.* A masked tabby who patrols the rafters with a glowing ring he swears he did not buy in the toy aisle.
 
-Style: charge. Health 1030, walk 3.3/3, height 1.3 m, throw 120 dmg. Home stage: The Rafters.
+Style: charge. Health 1000, walk 3.3/3, height 1.3 m, throw 120 dmg. Home stage: The Rafters.
 
 | Input | Name | Pose | S | A | R | Damage | Chip | Level | Adv hit | Adv block | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [4]6P | Ring Toss | projectile | 10 | 2 | 22 | 60 | 12 | mid | - | - | projectile ring (speed 8) |
+| [4]6P | Ring Toss | projectile | 10 | 2 | 20 | 65 | 13 | mid | - | - | projectile ring (speed 9) |
 | [2]8K | Dipper Flip | risingAttack | 5 | 10 | 26 | 90 | 14 | mid | KD | -19 | invuln 1-5 |
 | [4]6K | Tabby Tumble | dashAttack | 8 | 10 | 18 | 80 | 12 | low | -10 | -14 |  |
 | 236236K | Glow Ring Overload | super | 5 | 22 | 28 | 60x5 | 10 | mid | -28 | -33 | invuln 1-8 |
-| 5LP | Standing Light Punch | jab | 4 | 2 | 7 | 32 | 0 | high | +5 | +1 | cancel: special |
-| 5MP | Standing Medium Punch | straight | 6 | 3 | 12 | 58 | 0 | mid | +3 | -1 | cancel: special |
-| 5HP | Standing Heavy Punch | hook | 9 | 4 | 19 | 95 | 0 | mid | -1 | -6 | cancel: special |
-| 5LK | Standing Light Kick | midKick | 5 | 3 | 9 | 37 | 0 | mid | +2 | -2 | cancel: special |
-| 5MK | Standing Medium Kick | highKick | 8 | 3 | 15 | 63 | 0 | high | 0 | -4 |  |
-| 5HK | Mask Spin Kick | roundhouse | 11 | 4 | 22 | 105 | 0 | mid | -4 | -9 |  |
+| 5LP | Standing Light Punch | jab | 4 | 2 | 7 | 31 | 0 | high | +5 | +1 | cancel: special |
+| 5MP | Standing Medium Punch | straight | 6 | 3 | 12 | 56 | 0 | mid | +3 | -1 | cancel: special |
+| 5HP | Standing Heavy Punch | hook | 9 | 4 | 19 | 92 | 0 | mid | -1 | -6 | cancel: special |
+| 5LK | Standing Light Kick | midKick | 5 | 3 | 9 | 36 | 0 | mid | +2 | -2 | cancel: special |
+| 5MK | Standing Medium Kick | highKick | 8 | 3 | 15 | 61 | 0 | high | 0 | -4 |  |
+| 5HK | Mask Spin Kick | roundhouse | 11 | 4 | 26 | 90 | 0 | mid | -8 | -13 |  |
 | 2LP | Crouching Light Punch | crouchJab | 4 | 2 | 7 | 26 | 0 | mid | +5 | +1 | cancel: special |
-| 2MP | Crouching Medium Punch | crouchPunch | 6 | 3 | 12 | 53 | 0 | mid | +3 | -1 | cancel: special |
-| 2HP | Crouching Heavy Punch | uppercut | 7 | 5 | 22 | 89 | 0 | mid | KD | -10 |  |
+| 2MP | Crouching Medium Punch | crouchPunch | 6 | 3 | 12 | 51 | 0 | mid | +3 | -1 | cancel: special |
+| 2HP | Crouching Heavy Punch | uppercut | 7 | 5 | 22 | 87 | 0 | mid | KD | -10 |  |
 | 2LK | Crouching Light Kick | crouchKick | 5 | 2 | 9 | 26 | 0 | low | +3 | -1 | cancel: special |
-| 2MK | Crouching Medium Kick | lowKick | 7 | 3 | 14 | 53 | 0 | low | +1 | -3 | cancel: special |
-| 2HK | Domino Drop | sweep | 10 | 4 | 24 | 84 | 0 | low | KD | -14 |  |
-| j.LP | Jumping Light Punch | airPunch | 4 | 6 | 4 | 32 | 0 | overhead | +4 | 0 |  |
-| j.MP | Jumping Medium Punch | airPunch | 6 | 5 | 6 | 58 | 0 | overhead | +7 | +3 |  |
-| j.HP | Jumping Heavy Punch | airPunch | 8 | 5 | 8 | 84 | 0 | overhead | +9 | +4 |  |
-| j.LK | Jumping Light Kick | airKick | 4 | 7 | 4 | 34 | 0 | overhead | +3 | -1 |  |
-| j.MK | Jumping Medium Kick | airKick | 6 | 6 | 6 | 58 | 0 | overhead | +6 | +2 |  |
-| j.HK | Jumping Heavy Kick | divekick | 9 | 5 | 8 | 89 | 0 | overhead | +9 | +4 |  |
+| 2MK | Crouching Medium Kick | lowKick | 7 | 3 | 14 | 51 | 0 | low | +1 | -3 | cancel: special |
+| 2HK | Domino Drop | sweep | 10 | 4 | 24 | 82 | 0 | low | KD | -14 |  |
+| j.LP | Jumping Light Punch | airPunch | 4 | 6 | 4 | 31 | 0 | overhead | +4 | 0 |  |
+| j.MP | Jumping Medium Punch | airPunch | 6 | 5 | 6 | 56 | 0 | overhead | +7 | +3 |  |
+| j.HP | Jumping Heavy Punch | airPunch | 8 | 5 | 8 | 82 | 0 | overhead | +9 | +4 |  |
+| j.LK | Jumping Light Kick | airKick | 4 | 7 | 4 | 33 | 0 | overhead | +3 | -1 |  |
+| j.MK | Jumping Medium Kick | airKick | 6 | 6 | 6 | 56 | 0 | overhead | +6 | +2 |  |
+| j.HK | Jumping Heavy Kick | divekick | 9 | 5 | 8 | 87 | 0 | overhead | +9 | +4 |  |
 
 ## Jesse (`jesse`) - boss
 

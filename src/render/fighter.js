@@ -30,12 +30,17 @@ function stripRootMotion(clip, hipsName, bind) {
   return clip;
 }
 
+const _core = new THREE.Vector3();
+const CORE_BONES = ['hips', 'spine', 'chest', 'neck', 'head'];
+
 export class FighterView {
   /**
    * @param {object} o { id, gltf, entry (manifest entry), height (m), side (0|1) }
    */
-  constructor({ id, gltf, entry = {}, height = null, side = 0 }) {
+  constructor({ id, gltf, entry = {}, height = null, width = null, side = 0 }) {
     this.id = id; this.entry = entry; this.side = side;
+    // Half the sim pushbox width in metres: the torso keep-out radius used by separateFighters().
+    this.coreHalf = (width || 60) / 200;
     const model = skeletonClone(gltf.scene);
     model.name = 'model_' + id;
     this.mats = [];
@@ -173,6 +178,21 @@ export class FighterView {
   }
 
   /** World-space point near the head (for FX anchoring). */
+  /** Posed body interval along x: the spine chain (hips..head) plus a pad of half the pushbox width. Quadrupeds get their
+   *  whole body length, bipeds roughly the pushbox. Falls back to the group origin when no bones are mapped. */
+  coreSpan() {
+    let lo = Infinity, hi = -Infinity;
+    for (const k of CORE_BONES) {
+      const b = this.poser.obj?.[k]; if (!b) continue;
+      const x = b.getWorldPosition(_core).x; if (x < lo) lo = x; if (x > hi) hi = x;
+    }
+    if (!Number.isFinite(lo)) lo = hi = this.group.position.x;
+    return [lo - this.coreHalf, hi + this.coreHalf];
+  }
+
+  /** Visual-only horizontal nudge (never fed back to the sim). */
+  shift(dx) { this.group.position.x += dx; this.group.updateMatrixWorld(true); }
+
   headPos(out = new THREE.Vector3()) {
     const h = this.poser.obj?.head || this.poser.pivots?.head;
     if (h) return h.getWorldPosition(out);

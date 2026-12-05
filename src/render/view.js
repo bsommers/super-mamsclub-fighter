@@ -8,6 +8,7 @@ import { createCameraRig, CAMERA_DEFAULTS } from './camera.js';
 import { createFx } from './fx.js';
 import { buildStage } from './stages/index.js';
 import { disposeCaches } from './stages/common.js';
+import { separateFighters } from './separate.js';
 
 const QUALITY = {
   low: { pixelRatio: 1, shadow: 1024, bloom: false, aa: false },
@@ -89,8 +90,9 @@ export function createView(canvas, { manifest = null, quality = 'med' } = {}) {
   async function makeFighter(id, side) {
     const [{ gltf, entry }, roster] = await Promise.all([gltfFor(id), rosterInfo()]);
     const r = roster(id);
-    const height = r?.height || entry.targetHeight || DEFAULT_HEIGHTS[id] || entry.height || 1.7;
-    return new FighterView({ id, gltf, entry, height, side });
+    // Draw at the sim's collision height (pushbox.h, cm) so bodies and boxes share one scale; real heights are the fallback.
+    const height = (r?.pushbox?.h ? r.pushbox.h / 100 : 0) || r?.height || entry.targetHeight || DEFAULT_HEIGHTS[id] || entry.height || 1.7;
+    return new FighterView({ id, gltf, entry, height, width: r?.pushbox?.w ?? null, side });
   }
 
   function resize(w, h) {
@@ -144,6 +146,7 @@ export function createView(canvas, { manifest = null, quality = 'med' } = {}) {
       const vdt = state.slow > 0 ? dt * 0.3 : dt;               // KO slow-motion feel (visual only)
       state.time += vdt;
       state.fighters.forEach((fv, i) => { const f = fs[i]; if (f) fv.update(f, vdt); });
+      separateFighters(state.fighters, fs);
       fx.update(vdt, snap, state.fighters);
       state.stage?.update?.(vdt, state.time);
       state.stage?.rig?.setDim?.(fx.superActive ? 0.6 : 0);

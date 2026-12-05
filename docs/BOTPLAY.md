@@ -1,5 +1,23 @@
 # BOTPLAY: the bot-play contract
 
+## In this game
+
+- **Levels are arcade matches.** `src/levels/arcade-01-pete.json` ... `arcade-10-kujo.json` mirror Ned's ladder (`src/data/ladder.js`):
+  eight regulars at CPU levels 2 to 6, then Jesse (7) and Kujo (8). Each is `{ id, p1, p2, stage, cpuLevel, rounds, roundTime }`.
+- **`createGame({ seed, level, bus })`** (`src/sim/game.js`) runs one best-of-three match; P2 is the ladder CPU. `outcome` is
+  `{ win: P1 won, reason }` when the match ends.
+- **The bot is a CPU.** `createBot()` (`src/sim/autopilot.js`) drives P1 with a level-8 `src/sim/cpu.js` brain. It reads the snapshot,
+  reacts after a short delay, blocks, anti-airs, punishes whiffs and types motions frame by frame through the same input parser a human
+  uses: no shortcuts into the engine.
+- **The bar:** the bot must win at least 80 % of seeds 1 to 5 against every ladder opponent (`npm run verify` runs all ten), which
+  proves the ladder is winnable at its CPU levels.
+- **Matchups** are measured separately with `node tools/sim-balance.mjs [--level 6] [--seeds 8] [--strict]`: every fighter pair, both
+  sides, both CPUs at the same level; any pairing beyond 75/25 is flagged.
+- **Smoke:** `?autostart=1&bot=1&seed=N&p1=<id>&p2=<id>&stage=<id>` starts a CPU-vs-CPU fight in the browser and publishes
+  `window.__game` (`t`, `ticks`, `outcome`, `snapshot()`); the docs screenshots and demo video are captured this way.
+
+The rest of this page is the generic game-factory contract the tools rely on.
+
 `npm run verify` plays every level in `src/levels/*.json` with a bot and **fails below the 80% bar**. This is how a swarm proves a game is
 winnable without a human. The tools (`tools/botplay.mjs`, `tools/balance.mjs`, `tools/smoke_web.sh`) are generic; the game provides five modules.
 

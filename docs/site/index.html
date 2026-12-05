@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Mams Club Fighter - a 2.5D browser fighting game</title>
+<meta name="description" content="A free 2.5D versus fighting game in your browser: twelve 3D fighters, motion-input specials, supers, six stages, arcade, versus and training. three.js, zero dependencies, no install.">
+<meta name="theme-color" content="#13204a">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Super Mams Club Fighter">
+<meta property="og:description" content="2.5D browser fighting game: 12 fighters, 6 stages, supers and dizzies. Play free, no install.">
+<meta property="og:image" content="https://bsommers.github.io/super-mamsclub-fighter/assets/og.jpg">
+<meta property="og:url" content="https://bsommers.github.io/super-mamsclub-fighter/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Super Mams Club Fighter">
+<meta name="twitter:description" content="2.5D browser fighting game. Play free, no install.">
+<meta name="twitter:image" content="https://bsommers.github.io/super-mamsclub-fighter/assets/og.jpg">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="28" height="28">Super Mams Club Fighter</a>
+  <a href="#demo">Demo</a><a href="#features">Features</a><a href="#roster">Roster</a><a href="#gallery">Gallery</a><a href="#stages">Stages</a><a href="#controls">Controls</a><a href="#docs">Docs</a><a href="#build">Build</a>
+  <a href="https://github.com/bsommers/super-mamsclub-fighter">GitHub</a><a class="play-mini" href="play/">Play</a>
+</div></nav>
+<main id="main">
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <p class="kicker">The Mams Club Members' Tournament</p>
+    <h1 class="display"><span>Super</span><span class="gold">Mams Club</span><span>Fighter</span></h1>
+    <p class="tag">Twelve members. One Executive Membership.</p>
+    <p class="pitch">A 2.5D one-on-one fighting game that runs in your browser. Ned the Pharmacist, a toll-road rat, a coupon queen, a man with
+      a toilet on his head and nine more fight on a single plane with six buttons, motion specials, supers, throws and dizzies, all the
+      way up the ladder to Kujo, the evil twin who rigged the bracket.</p>
+    <div class="cta">
+      <a class="btn go" href="play/">&#9654; Play now</a>
+      <a class="btn ghost" href="play/?autostart=1&amp;bot=1&amp;p1=ned&amp;p2=kujo&amp;stage=rafters-rooftop">Watch CPU vs CPU</a>
+      <a class="btn ghost" href="#demo">Demo video</a>
+    </div>
+    <div class="stats" aria-label="At a glance">
+      <div><b>12</b><span>Fighters</span></div><div><b>6</b><span>Stages</span></div><div><b>8</b><span>CPU levels</span></div><div><b>0</b><span>Installs</span></div>
+    </div>
+  </div>
+  <figure class="shot-frame" style="margin:0"><img src="assets/shots/stage-pharmacy-counter.jpg" alt="Ned the Pharmacist kicks Lady Melanie at the pharmacy counter, mid-fight with the HUD" width="1280" height="720"><span class="badge">Live gameplay</span></figure>
+</div></header>
+
+<section class="band" id="demo"><div class="wrap">
+  <div class="head"><div><p class="kicker">Demo</p><h2 class="display">Round 1. Fight.</h2></div></div>
+  <div class="demo">
+    <video controls preload="none" playsinline poster="assets/media/demo-poster.jpg" width="960" height="540">
+      <source src="assets/media/demo.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="assets/media/demo.mp4">Download the MP4</a>.
+    </video>
+    <div>
+      <p>About 37 seconds of two level-8 CPUs on <b>The Rafters</b>: Ned the Pharmacist against the final boss Kujo. Recorded headless from
+        the real game with <code>?autostart=1&amp;bot=1</code>, no editing.</p>
+      <ol><li>Kujo's command grab and Brindle Barrage</li><li>Ned's Refill Rising anti-air</li><li>Round 1 K.O., then round 2 and a 6-hit combo</li></ol>
+      <p><a class="btn sm ghost" href="play/?autostart=1&amp;bot=1&amp;seed=11&amp;p1=ned&amp;p2=kujo&amp;stage=rafters-rooftop">Replay this fight live</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="features"><div class="wrap">
+  <div class="head"><div><p class="kicker">Features</p><h2 class="display">Everything in the box</h2></div>
+    <p class="lede">Original characters, real fighting-game rules, and no install: three.js is vendored, everything else is plain ES modules.</p></div>
+  <div class="moves">
+    <article class="move"><span class="cmd">236P</span><h3>Six-button fighting</h3><p>Light, medium and heavy punch and kick. Quarter and half circles, dragon punches, double-downs, charge moves and command grabs.</p></article>
+    <article class="move"><span class="cmd">236236P</span><h3>Supers and meter</h3><p>Fill a 1000-point meter by attacking, then cash it in for a screen-darkening multi-hit super with an invulnerable start-up.</p></article>
+    <article class="move"><span class="cmd">[4]</span><h3>Real guard rules</h3><p>High, mid, low and overhead blocking, chip damage, throws and throw techs, special cancels, combo scaling, juggles and dizzies.</p></article>
+    <article class="move"><span class="cmd">1-8</span><h3>CPU that plays fair</h3><p>Eight CPU levels that type their motions frame by frame through the same input parser you use. No reading your buttons.</p></article>
+    <article class="move"><span class="cmd">x5 rigs</span><h3>One pose library</h3><p>Mixamo, rigify, quadruped, rigid-part and procedural skeletons all play the same procedural move poses: every fighter has every move.</p></article>
+    <article class="move"><span class="cmd">1P 2P</span><h3>Couch versus</h3><p>Two players on one keyboard, gamepads, or touch controls on phones and tablets. Every key and button is remappable.</p></article>
+    <article class="move"><span class="cmd">10</span><h3>Arcade ladder</h3><p>Eight regulars with rising CPU levels, then the ghost cat Jesse and the bracket-rigging Kujo. Clear it to unlock both bosses.</p></article>
+    <article class="move"><span class="cmd">DUMMY</span><h3>Training mode</h3><p>Standing, crouching, jumping, blocking or live CPU dummy, infinite health and meter, and an input display for your motions.</p></article>
+    <article class="move"><span class="cmd">60 Hz</span><h3>Deterministic and tested</h3><p>A pure 60 Hz simulation with seeded RNG. A bot must win every arcade match, and a balance tool keeps matchups within 75/25.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="roster"><div class="wrap">
+  <div class="head"><div><p class="kicker">Select your member</p><h2 class="display">The roster</h2></div>
+    <p class="lede">Pick a fighter to read their bio and move list. Full frame data in <a href="?doc=docs/FRAME-DATA.md" data-md="docs/FRAME-DATA.md">FRAME-DATA.md</a>.</p></div>
+  <div class="select">
+    <aside class="profile" id="profile" aria-live="polite">
+      <img src="assets/portraits/ned.png" alt="Ned the Pharmacist" width="220" height="220">
+      <h3>Ned the Pharmacist</h3><div class="ttl">Keeper of the Counter</div>
+      <p>Has counted pills since the pills were the size of grapes. Fights to keep the pharmacy's honour and the line moving.</p>
+    </aside>
+    <div class="grid12" role="group" aria-label="Fighters">
+      <button type="button" class="card" data-id="ned" aria-pressed="false" title="Ned the Pharmacist: Keeper of the Counter"><img src="assets/portraits/ned.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Ned the Pharmacist</span></button>
+      <button type="button" class="card" data-id="pete" aria-pressed="false" title="Perring Parkway Pete: The Toll Road Rat"><img src="assets/portraits/pete.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Perring Parkway Pete</span></button>
+      <button type="button" class="card" data-id="super-colby" aria-pressed="false" title="Super Colby: The Top-Shelf Tabby"><img src="assets/portraits/super-colby.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Super Colby</span></button>
+      <button type="button" class="card" data-id="lady-melanie" aria-pressed="false" title="Lady Melanie: Queen of the Coupon Book"><img src="assets/portraits/lady-melanie.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Lady Melanie</span></button>
+      <button type="button" class="card" data-id="dumb-bunny" aria-pressed="false" title="Dumb Bunny: Lost in Aisle Twelve"><img src="assets/portraits/dumb-bunny.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Dumb Bunny</span></button>
+      <button type="button" class="card" data-id="fatniss" aria-pressed="false" title="Fatniss Colberdeen: The Cheese-Aisle Archer"><img src="assets/portraits/fatniss.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Fatniss Colberdeen</span></button>
+      <button type="button" class="card" data-id="toilet-hat" aria-pressed="false" title="Toilet Hat: Sovereign of Aisle Two-Ply"><img src="assets/portraits/toilet-hat.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Toilet Hat</span></button>
+      <button type="button" class="card" data-id="fencing-ferret" aria-pressed="false" title="Fencing Ferret: The Price-Tag Duelist"><img src="assets/portraits/fencing-ferret.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Fencing Ferret</span></button>
+      <button type="button" class="card" data-id="cujo" aria-pressed="false" title="Cujo: The Caped Bulk Buyer"><img src="assets/portraits/cujo.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Cujo</span></button>
+      <button type="button" class="card" data-id="tripper-dipper" aria-pressed="false" title="Tripper Dipper: The Glow-Ring Avenger"><img src="assets/portraits/tripper-dipper.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Tripper Dipper</span></button>
+      <button type="button" class="card" data-id="jesse" aria-pressed="false" title="Jesse: The Ghost of Aisle Thirteen"><img src="assets/portraits/jesse.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Jesse</span><span class="boss">BOSS</span></button>
+      <button type="button" class="card" data-id="kujo" aria-pressed="false" title="Kujo: The Bracket Rigger"><img src="assets/portraits/kujo.png" alt="" width="128" height="128" loading="lazy"><span class="nm">Kujo</span><span class="boss">BOSS</span></button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="gallery"><div class="wrap">
+  <div class="head"><div><p class="kicker">Gallery</p><h2 class="display">Screenshots</h2></div><p class="lede">Captured headless from the real game with CPUs playing both sides. Click to zoom.</p></div>
+  <div class="shots">
+    <figure><button type="button"><img src="assets/shots/super-cujo.jpg" alt="Cujo lands Good Boy Avalanche, his super, on Ned at the pharmacy counter" loading="lazy" width="1280" height="720"></button><figcaption>Cujo lands Good Boy Avalanche, his super, on Ned at the pharmacy counter</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/super-melanie.jpg" alt="Lady Melanie throws Clearance Rack Barrage across the food court" loading="lazy" width="1280" height="720"></button><figcaption>Lady Melanie throws Clearance Rack Barrage across the food court</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/projectiles.jpg" alt="Fatniss and Tripper Dipper trade an arrow and a glowing ring in the tire center" loading="lazy" width="1280" height="720"></button><figcaption>Fatniss and Tripper Dipper trade an arrow and a glowing ring in the tire center</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/select.jpg" alt="Character select: all twelve members, 3D portraits and bios" loading="lazy" width="1280" height="720"></button><figcaption>Character select: all twelve members, 3D portraits and bios</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/vs.jpg" alt="VS splash before the final match: Super Colby vs Kujo" loading="lazy" width="1280" height="720"></button><figcaption>VS splash before the final match: Super Colby vs Kujo</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/intro.jpg" alt="Round 1 intro on the rafters" loading="lazy" width="1280" height="720"></button><figcaption>Round 1 intro on the rafters</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/ko.jpg" alt="K.O. on the rafters" loading="lazy" width="1280" height="720"></button><figcaption>K.O. on the rafters</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/stage-loading-docks.jpg" alt="Pete and Cujo: a 2-hit combo at the loading docks" loading="lazy" width="1280" height="720"></button><figcaption>Pete and Cujo: a 2-hit combo at the loading docks</figcaption></figure>
+    <figure><button type="button"><img src="assets/shots/title.jpg" alt="Title screen with a CPU-vs-CPU attract fight behind the menu" loading="lazy" width="1280" height="720"></button><figcaption>Title screen with a CPU-vs-CPU attract fight behind the menu</figcaption></figure>
+    <figure class="wide"><button type="button"><img src="assets/shots/contact-ned-poses.jpg" alt="Ned the Pharmacist in every pose of the shared procedural pose library" loading="lazy"></button><figcaption>The procedural pose library: Ned in every base animation and move pose. The same key frames drive all twelve rigs.</figcaption></figure>
+  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot"><button type="button" aria-label="Close">&times;</button><img alt=""><p></p></dialog>
+</div></section>
+
+<section class="band" id="stages"><div class="wrap">
+  <div class="head"><div><p class="kicker">Six arenas</p><h2 class="display">Stages</h2></div><p class="lede">Built at runtime from three.js primitives and canvas textures, each with its own crowd, lights and music loop.</p></div>
+  <div class="stages">
+    <article class="stage"><img src="assets/shots/stage-pharmacy-counter.jpg" alt="Ned the Pharmacist vs Lady Melanie on The Pharmacy Counter" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=ned&amp;p2=lady-melanie&amp;stage=pharmacy-counter">Watch</a>
+      <div class="meta"><h3>The Pharmacy Counter</h3><p>Take a number. Then take a punch.</p><div class="who">Home of Ned the Pharmacist &middot; 12.8 m wide</div></div></article>
+    <article class="stage"><img src="assets/shots/stage-loading-docks.jpg" alt="Perring Parkway Pete vs Cujo on Loading Docks" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=pete&amp;p2=cujo&amp;stage=loading-docks">Watch</a>
+      <div class="meta"><h3>Loading Docks</h3><p>Mind the forklifts and the rat who owns them.</p><div class="who">Home of Perring Parkway Pete, Cujo &middot; 15.2 m wide</div></div></article>
+    <article class="stage"><img src="assets/shots/stage-tire-shop.jpg" alt="Toilet Hat vs Fencing Ferret on Tire Center" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=toilet-hat&amp;p2=fencing-ferret&amp;stage=tire-shop">Watch</a>
+      <div class="meta"><h3>Tire Center</h3><p>Free rotation with every beatdown.</p><div class="who">Home of Toilet Hat &middot; 14 m wide</div></div></article>
+    <article class="stage"><img src="assets/shots/stage-food-court.jpg" alt="Fatniss Colberdeen vs Dumb Bunny on Food Court" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=fatniss&amp;p2=dumb-bunny&amp;stage=food-court">Watch</a>
+      <div class="meta"><h3>Food Court</h3><p>Hot dog and a soda, one dollar fifty, one round three.</p><div class="who">Home of Lady Melanie, Fatniss Colberdeen &middot; 14.4 m wide</div></div></article>
+    <article class="stage"><img src="assets/shots/stage-christmas-trees.jpg" alt="Super Colby vs Jesse on Christmas Tree Aisle" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=super-colby&amp;p2=jesse&amp;stage=christmas-trees&amp;unlock=1">Watch</a>
+      <div class="meta"><h3>Christmas Tree Aisle</h3><p>Seasonal from August. Haunted since forever.</p><div class="who">Home of Dumb Bunny, Fencing Ferret, Jesse &middot; 13.6 m wide</div></div></article>
+    <article class="stage"><img src="assets/shots/stage-rafters-rooftop.jpg" alt="Tripper Dipper vs Kujo on The Rafters" loading="lazy" width="1280" height="720">
+      <a class="btn sm go" href="play/?autostart=1&amp;bot=1&amp;p1=tripper-dipper&amp;p2=kujo&amp;stage=rafters-rooftop&amp;unlock=1">Watch</a>
+      <div class="meta"><h3>The Rafters</h3><p>Forty feet above the bulk paper towels.</p><div class="who">Home of Super Colby, Tripper Dipper, Kujo &middot; 14 m wide</div></div></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="controls"><div class="wrap">
+  <div class="head"><div><p class="kicker">Controls</p><h2 class="display">Two players, one keyboard</h2></div><p class="lede">Gamepads use the standard mapping; touch controls appear on phones and tablets. Remap everything in Options.</p></div>
+  <div class="tbl"><table class="ctl">
+    <thead><tr><th>Action</th><th>Player 1</th><th>Player 2</th><th>Gamepad</th><th>Touch</th></tr></thead>
+    <tbody>
+      <tr><td>Move, jump, crouch</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td><kbd>&uarr;</kbd> <kbd>&larr;</kbd> <kbd>&darr;</kbd> <kbd>&rarr;</kbd></td><td>Left stick or d-pad</td><td>Floating stick, left half</td></tr>
+      <tr><td>Punch: light, medium, heavy</td><td><kbd>U</kbd> <kbd>I</kbd> <kbd>O</kbd></td><td>Numpad <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd></td><td>X, Y, RB</td><td>LP, MP, HP</td></tr>
+      <tr><td>Kick: light, medium, heavy</td><td><kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd></td><td>Numpad <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd></td><td>A, B, RT</td><td>LK, MK, HK</td></tr>
+      <tr><td>Block</td><td colspan="4">Hold back, away from the opponent (crouch to block lows; stand to block overheads and jump-ins)</td></tr>
+      <tr><td>Throw / tech</td><td colspan="4">Forward or back + HP next to the opponent; break a throw with LP + LK (pad shortcut LB). LT = MP + MK.</td></tr>
+      <tr><td>Pause</td><td><kbd>Esc</kbd> or <kbd>P</kbd></td><td><kbd>Esc</kbd> or <kbd>P</kbd></td><td>Start</td><td>Pause button</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notation">
+    <div><p class="kicker">Numpad notation (facing right)</p>
+      <div class="numpad" aria-hidden="true"><span>7</span><span>8</span><span>9</span><span>4</span><span class="c">5</span><span>6</span><span>1</span><span>2</span><span>3</span></div></div>
+    <ul>
+      <li><code>236P</code> quarter circle forward + punch: Ned's Pill Toss, Lady Melanie's Pill Bottle Lob, Fatniss's Bulk-Aisle Arrow.</li>
+      <li><code>623P</code> forward, down, down-forward + punch: invulnerable reversals like Refill Rising and Spiked Collar Rise.</li>
+      <li><code>63214P</code> half circle back + punch: Toilet Hat's Plunger Pull and Kujo's Rigged Bracket command grabs.</li>
+      <li><code>[4]6P</code> hold back, then forward + punch: Tripper Dipper's Ring Toss charge move.</li>
+      <li><code>236236P</code> two quarter circles + punch (or kick): the super, with a full meter.</li>
+      <li>Full guide: <a href="?doc=docs/HOW-TO-PLAY.md" data-md="docs/HOW-TO-PLAY.md">HOW-TO-PLAY.md</a>.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="docs"><div class="wrap">
+  <div class="head"><div><p class="kicker">Documentation</p><h2 class="display">Read the docs</h2></div><p class="lede">Open any document right here, or read it on GitHub.</p></div>
+  <div class="docs">
+    <article class="doc"><h3>README</h3><p>Overview, features, roster, quickstart and credits.</p><div class="row"><a class="btn sm go" href="?doc=README.md" data-md="README.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/README.md">GitHub</a></div></article>
+    <article class="doc"><h3>How to play</h3><p>Controls, motion notation, blocking, throws, supers, dizzy, modes and training.</p><div class="row"><a class="btn sm go" href="?doc=docs/HOW-TO-PLAY.md" data-md="docs/HOW-TO-PLAY.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/HOW-TO-PLAY.md">GitHub</a></div></article>
+    <article class="doc"><h3>Characters</h3><p>Bios and move lists for all twelve fighters.</p><div class="row"><a class="btn sm go" href="?doc=docs/CHARACTERS.md" data-md="docs/CHARACTERS.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/CHARACTERS.md">GitHub</a></div></article>
+    <article class="doc"><h3>Frame data</h3><p>Start-up, active, recovery, damage and advantage for every move (generated).</p><div class="row"><a class="btn sm go" href="?doc=docs/FRAME-DATA.md" data-md="docs/FRAME-DATA.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/FRAME-DATA.md">GitHub</a></div></article>
+    <article class="doc"><h3>Stages</h3><p>The six arenas and how to add one.</p><div class="row"><a class="btn sm go" href="?doc=docs/STAGES.md" data-md="docs/STAGES.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/STAGES.md">GitHub</a></div></article>
+    <article class="doc"><h3>Assets</h3><p>Model pipeline, asset library, manifest, rigs, procedural models and licences.</p><div class="row"><a class="btn sm go" href="?doc=docs/ASSETS.md" data-md="docs/ASSETS.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/ASSETS.md">GitHub</a></div></article>
+    <article class="doc"><h3>Development</h3><p>Architecture, gates, tools, screenshots, remote builds and the Pages build.</p><div class="row"><a class="btn sm go" href="?doc=docs/DEVELOPMENT.md" data-md="docs/DEVELOPMENT.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/DEVELOPMENT.md">GitHub</a></div></article>
+    <article class="doc"><h3>Architecture contract</h3><p>The binding spec the agent swarm built against.</p><div class="row"><a class="btn sm go" href="?doc=ARCHITECTURE.md" data-md="ARCHITECTURE.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/ARCHITECTURE.md">GitHub</a></div></article>
+    <article class="doc"><h3>Learnings</h3><p>What went wrong, why, and the rules that came out of it.</p><div class="row"><a class="btn sm go" href="?doc=docs/LEARNINGS.md" data-md="docs/LEARNINGS.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/LEARNINGS.md">GitHub</a></div></article>
+    <article class="doc"><h3>Bot play</h3><p>How a CPU autopilot proves every arcade match is winnable.</p><div class="row"><a class="btn sm go" href="?doc=docs/BOTPLAY.md" data-md="docs/BOTPLAY.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/docs/BOTPLAY.md">GitHub</a></div></article>
+    <article class="doc"><h3>Changelog</h3><p>Release history.</p><div class="row"><a class="btn sm go" href="?doc=CHANGELOG.md" data-md="CHANGELOG.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/CHANGELOG.md">GitHub</a></div></article>
+    <article class="doc"><h3>Credits</h3><p>Models, licences and attribution.</p><div class="row"><a class="btn sm go" href="?doc=CREDITS.md" data-md="CREDITS.md">Read here</a><a class="btn sm ghost" href="https://github.com/bsommers/super-mamsclub-fighter/blob/main/CREDITS.md">GitHub</a></div></article>
+  </div>
+  <div class="viewer" id="md-viewer" hidden>
+    <header><b id="md-title"></b><a id="md-raw" href="#">Raw</a><a id="md-github" href="#">On GitHub</a><button type="button" id="md-close">Close</button></header>
+    <article class="md" id="md-body"></article>
+  </div>
+</div></section>
+
+<section class="band alt" id="build"><div class="wrap">
+  <div class="head"><div><p class="kicker">Run it, build on it</p><h2 class="display">Quickstart</h2></div><p class="lede">Node 22+ and a modern browser. No install step, no bundler.</p></div>
+  <div class="two">
+    <div class="term"><button type="button" class="copy" data-copy="#qs1">Copy</button><pre id="qs1">git clone https://github.com/bsommers/super-mamsclub-fighter.git
+cd super-mamsclub-fighter
+npm start        <span class="c"># http://127.0.0.1:4781/</span>
+npm test         <span class="c"># unit and system tests</span>
+npm run verify   <span class="c"># lint, tests, bot plays every arcade match</span></pre></div>
+    <div class="term"><button type="button" class="copy" data-copy="#qs2">Copy</button><pre id="qs2">node tools/frame-data.mjs              <span class="c"># regenerate FRAME-DATA.md</span>
+node tools/sim-balance.mjs --seeds 8   <span class="c"># CPU-vs-CPU matchup matrix</span>
+node tools/build-pages.mjs             <span class="c"># this site + the game at /play/</span>
+<span class="c"># pose gallery: /tools/gallery/index.html?char=cujo&amp;pose=super</span></pre></div>
+  </div>
+  <div class="moves" style="margin-top:24px">
+    <article class="move"><span class="cmd">1</span><h3>Scaffolded by game-factory</h3><p><a href="https://github.com/bsommers/game-factory">game-factory</a> created the project: dev server, screenshot driver, bot-play harness, menus and content kits. This game is the reference for its new <code>fighter-2.5d</code> genre.</p></article>
+    <article class="move"><span class="cmd">2</span><h3>Built by an agent swarm</h3><p>An architecture contract with disjoint file ownership let parallel AI agents build the engine, renderer, shell and assets at the same time, checked by an import lint, tests and a bot.</p></article>
+    <article class="move"><span class="cmd">3</span><h3>Procedural where it counts</h3><p>Stages, sound, music and four of the twelve models are generated. A pose system aims bones at target directions, so one move library drives every rig.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap cols">
+  <div><h3>Super Mams Club Fighter</h3>
+    <p>An original parody: Mams Club, its members and every move name are fictional. No real brands, logos or superhero emblems.</p>
+    <p>Code MIT. <b>Perring Parkway Pete, Super Colby and Lady Melanie</b> 3D models by Bill Sommers, generated with Meshy AI from the author's artwork, <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY-4.0</a>. All other models CC0-1.0. three.js MIT.</p></div>
+  <div><h3>Project</h3><ul>
+    <li><a href="play/">Play in the browser</a></li><li><a href="https://github.com/bsommers/super-mamsclub-fighter">Source on GitHub</a></li><li><a href="https://github.com/bsommers/super-mamsclub-fighter-assets">Model library</a></li>
+    <li><a href="https://github.com/bsommers/super-mamsclub-fighter/issues">Report a bug</a></li></ul></div>
+  <div><h3>Read</h3><ul>
+    <li><a href="?doc=docs/HOW-TO-PLAY.md" data-md="docs/HOW-TO-PLAY.md">How to play</a></li><li><a href="?doc=docs/CHARACTERS.md" data-md="docs/CHARACTERS.md">Characters</a></li>
+    <li><a href="?doc=CREDITS.md" data-md="CREDITS.md">Credits</a></li><li><a href="?doc=docs/LEARNINGS.md" data-md="docs/LEARNINGS.md">Learnings</a></li></ul></div>
+</div></footer>
+<script type="module" src="assets/js/site.js"></script>
+</body>
+</html>

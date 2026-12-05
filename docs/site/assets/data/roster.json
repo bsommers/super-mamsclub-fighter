@@ -1,0 +1,467 @@
+{
+ "generated": "from src/data/roster.js and src/data/stages.js",
+ "fighters": [
+  {
+   "id": "ned",
+   "name": "Ned the Pharmacist",
+   "title": "Keeper of the Counter",
+   "bio": "Has counted pills since the pills were the size of grapes. Fights to keep the pharmacy's honour and the line moving.",
+   "style": "all-rounder",
+   "color": "#2f6fd6",
+   "health": 1000,
+   "height": 1.78,
+   "home": "pharmacy-counter",
+   "homeName": "The Pharmacy Counter",
+   "boss": false,
+   "model": "pharma3D, Mixamo rig (CC0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Pill Toss"
+    },
+    {
+     "input": "623P",
+     "name": "Refill Rising"
+    },
+    {
+     "input": "214K",
+     "name": "Mortar and Pestle Mixer"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Pharmacy Closing Time"
+   }
+  },
+  {
+   "id": "pete",
+   "name": "Perring Parkway Pete",
+   "title": "The Toll Road Rat",
+   "bio": "Lives behind the loading docks and knows every shortcut, including several through the walls. Never pays tolls.",
+   "style": "rushdown",
+   "color": "#8a7f73",
+   "health": 1040,
+   "height": 1.6,
+   "home": "loading-docks",
+   "homeName": "Loading Docks",
+   "boss": false,
+   "model": "Meshy AI model by Bill Sommers (CC-BY-4.0)",
+   "specials": [
+    {
+     "input": "236K",
+     "name": "Parkway Pounce"
+    },
+    {
+     "input": "214P",
+     "name": "Gutter Gnaw"
+    },
+    {
+     "input": "623K",
+     "name": "Toll Booth Twister"
+    }
+   ],
+   "super": {
+    "input": "236236K",
+    "name": "Rush Hour Gridlock"
+   }
+  },
+  {
+   "id": "super-colby",
+   "name": "Super Colby",
+   "title": "The Top-Shelf Tabby",
+   "bio": "Insists he can fly. Technically he falls with great confidence. Sleeps on the highest pallet in the store.",
+   "style": "aerial",
+   "color": "#e8a23a",
+   "health": 1000,
+   "height": 1.25,
+   "home": "rafters-rooftop",
+   "homeName": "The Rafters",
+   "boss": false,
+   "model": "Meshy AI model by Bill Sommers (CC-BY-4.0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Hairball Hover"
+    },
+    {
+     "input": "214K",
+     "name": "Ceiling Cat Drop"
+    },
+    {
+     "input": "623P",
+     "name": "Nine Lives Spiral"
+    }
+   ],
+   "super": {
+    "input": "236236K",
+    "name": "Catnip Cyclone"
+   }
+  },
+  {
+   "id": "lady-melanie",
+   "name": "Lady Melanie",
+   "title": "Queen of the Coupon Book",
+   "bio": "Has never paid full price for anything, including this fight. Her purse holds forty pill bottles and a grudge.",
+   "style": "zoner",
+   "color": "#c2417a",
+   "health": 880,
+   "height": 1.6,
+   "home": "food-court",
+   "homeName": "Food Court",
+   "boss": false,
+   "model": "Meshy AI model by Bill Sommers (CC-BY-4.0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Pill Bottle Lob"
+    },
+    {
+     "input": "214P",
+     "name": "Coupon Cutter"
+    },
+    {
+     "input": "623K",
+     "name": "Purse Pivot"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Clearance Rack Barrage"
+   }
+  },
+  {
+   "id": "dumb-bunny",
+   "name": "Dumb Bunny",
+   "title": "Lost in Aisle Twelve",
+   "bio": "Came in for carrots in 2019 and never found the exit. Every punch is a surprise, mostly to the bunny.",
+   "style": "unpredictable",
+   "color": "#f2f2f2",
+   "health": 1000,
+   "height": 1.1,
+   "home": "christmas-trees",
+   "homeName": "Christmas Tree Aisle",
+   "boss": false,
+   "model": "dumb-bunny-assets, part rig (CC0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Carrot Catapult"
+    },
+    {
+     "input": "22K",
+     "name": "Hop To It"
+    },
+    {
+     "input": "623P",
+     "name": "Ear Helicopter"
+    },
+    {
+     "input": "214K",
+     "name": "Bunny Lottery"
+    }
+   ],
+   "super": {
+    "input": "236236K",
+    "name": "Hare-Brained Scheme"
+   }
+  },
+  {
+   "id": "fatniss",
+   "name": "Fatniss Colberdeen",
+   "title": "The Cheese-Aisle Archer",
+   "bio": "Volunteered as tribute for the free-sample line. Never misses a target or a snack, in that order.",
+   "style": "archer",
+   "color": "#d6a84a",
+   "health": 990,
+   "height": 1.15,
+   "home": "food-court",
+   "homeName": "Food Court",
+   "boss": false,
+   "model": "cheesemageddon, quadruped rig (CC0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Bulk-Aisle Arrow"
+    },
+    {
+     "input": "623P",
+     "name": "Skylight Arrow"
+    },
+    {
+     "input": "214K",
+     "name": "Cheese Wheel Trap"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Volley of the Bulk Aisle"
+   }
+  },
+  {
+   "id": "toilet-hat",
+   "name": "Toilet Hat",
+   "title": "Sovereign of Aisle Two-Ply",
+   "bio": "Wears the bulk 48-pack as a crown and the plunger as a sceptre. Will not be flushed. Will flush you.",
+   "style": "grappler",
+   "color": "#e9eef2",
+   "health": 1190,
+   "height": 1.8,
+   "home": "tire-shop",
+   "homeName": "Tire Center",
+   "boss": false,
+   "model": "new procedural model (CC0)",
+   "specials": [
+    {
+     "input": "63214P",
+     "name": "Plunger Pull"
+    },
+    {
+     "input": "41236K",
+     "name": "Flush Rush"
+    },
+    {
+     "input": "22P",
+     "name": "Porcelain Press"
+    },
+    {
+     "input": "623P",
+     "name": "Lid Flip"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Royal Flush"
+   }
+  },
+  {
+   "id": "fencing-ferret",
+   "name": "Fencing Ferret",
+   "title": "The Price-Tag Duelist",
+   "bio": "Trained in the noble art of the price-gun duel. Every jab comes with a sticker you cannot peel off.",
+   "style": "poker",
+   "color": "#9b6b43",
+   "health": 950,
+   "height": 1.2,
+   "home": "christmas-trees",
+   "homeName": "Christmas Tree Aisle",
+   "boss": false,
+   "model": "dumb-bunny-assets, part rig (CC0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Aisle Nine Lunge"
+    },
+    {
+     "input": "214P",
+     "name": "Sticker Flurry"
+    },
+    {
+     "input": "623K",
+     "name": "Riposte Rise"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Touche Clearance"
+   }
+  },
+  {
+   "id": "cujo",
+   "name": "Cujo",
+   "title": "The Caped Bulk Buyer",
+   "bio": "A good boy in a red cape who buys dog biscuits by the pallet. Hits like a forklift, apologises like a puppy.",
+   "style": "power",
+   "color": "#c23b2b",
+   "health": 1050,
+   "height": 1.9,
+   "home": "loading-docks",
+   "homeName": "Loading Docks",
+   "boss": false,
+   "model": "new procedural model (CC0)",
+   "specials": [
+    {
+     "input": "41236P",
+     "name": "Mastiff Maul"
+    },
+    {
+     "input": "236P",
+     "name": "Bark Blast"
+    },
+    {
+     "input": "623P",
+     "name": "Cape Swoop"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Good Boy Avalanche"
+   }
+  },
+  {
+   "id": "tripper-dipper",
+   "name": "Tripper Dipper",
+   "title": "The Glow-Ring Avenger",
+   "bio": "A masked tabby who patrols the rafters with a glowing ring he swears he did not buy in the toy aisle.",
+   "style": "charge",
+   "color": "#2fa84f",
+   "health": 1000,
+   "height": 1.3,
+   "home": "rafters-rooftop",
+   "homeName": "The Rafters",
+   "boss": false,
+   "model": "new procedural model (CC0)",
+   "specials": [
+    {
+     "input": "[4]6P",
+     "name": "Ring Toss"
+    },
+    {
+     "input": "[2]8K",
+     "name": "Dipper Flip"
+    },
+    {
+     "input": "[4]6K",
+     "name": "Tabby Tumble"
+    }
+   ],
+   "super": {
+    "input": "236236K",
+    "name": "Glow Ring Overload"
+   }
+  },
+  {
+   "id": "jesse",
+   "name": "Jesse",
+   "title": "The Ghost of Aisle Thirteen",
+   "bio": "A giant spectral cat who haunts the seasonal aisle. Knocks things off shelves from the other side.",
+   "style": "boss",
+   "color": "#8fd3c8",
+   "health": 1050,
+   "height": 2.6,
+   "home": "christmas-trees",
+   "homeName": "Christmas Tree Aisle",
+   "boss": true,
+   "model": "cheesemageddon, quadruped rig (CC0)",
+   "specials": [
+    {
+     "input": "236P",
+     "name": "Spectral Hairball"
+    },
+    {
+     "input": "214K",
+     "name": "Phantom Pounce"
+    },
+    {
+     "input": "623P",
+     "name": "Nine-Story Swipe"
+    },
+    {
+     "input": "22P",
+     "name": "Poltergeist Purr"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Haunted Clearance"
+   }
+  },
+  {
+   "id": "kujo",
+   "name": "Kujo",
+   "title": "The Bracket Rigger",
+   "bio": "Cujo's evil twin. Rigged the tournament bracket, the raffle and the free-sample rotation. Spiked collar, zero refunds.",
+   "style": "boss",
+   "color": "#5a1414",
+   "health": 1000,
+   "height": 1.95,
+   "home": "rafters-rooftop",
+   "homeName": "The Rafters",
+   "boss": true,
+   "model": "new procedural model (CC0)",
+   "specials": [
+    {
+     "input": "63214P",
+     "name": "Rigged Bracket"
+    },
+    {
+     "input": "236K",
+     "name": "Brindle Barrage"
+    },
+    {
+     "input": "623P",
+     "name": "Spiked Collar Rise"
+    },
+    {
+     "input": "236P",
+     "name": "Hostile Howl"
+    }
+   ],
+   "super": {
+    "input": "236236P",
+    "name": "Hostile Takeover"
+   }
+  }
+ ],
+ "stages": [
+  {
+   "id": "pharmacy-counter",
+   "name": "The Pharmacy Counter",
+   "blurb": "Take a number. Then take a punch.",
+   "width": 1280,
+   "home": [
+    "ned"
+   ]
+  },
+  {
+   "id": "loading-docks",
+   "name": "Loading Docks",
+   "blurb": "Mind the forklifts and the rat who owns them.",
+   "width": 1520,
+   "home": [
+    "pete",
+    "cujo"
+   ]
+  },
+  {
+   "id": "tire-shop",
+   "name": "Tire Center",
+   "blurb": "Free rotation with every beatdown.",
+   "width": 1400,
+   "home": [
+    "toilet-hat"
+   ]
+  },
+  {
+   "id": "food-court",
+   "name": "Food Court",
+   "blurb": "Hot dog and a soda, one dollar fifty, one round three.",
+   "width": 1440,
+   "home": [
+    "lady-melanie",
+    "fatniss"
+   ]
+  },
+  {
+   "id": "christmas-trees",
+   "name": "Christmas Tree Aisle",
+   "blurb": "Seasonal from August. Haunted since forever.",
+   "width": 1360,
+   "home": [
+    "dumb-bunny",
+    "fencing-ferret",
+    "jesse"
+   ]
+  },
+  {
+   "id": "rafters-rooftop",
+   "name": "The Rafters",
+   "blurb": "Forty feet above the bulk paper towels.",
+   "width": 1400,
+   "home": [
+    "super-colby",
+    "tripper-dipper",
+    "kujo"
+   ]
+  }
+ ]
+}

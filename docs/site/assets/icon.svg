@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Super Mams Club Fighter">
+  <defs><clipPath id="r"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <g clip-path="url(#r)">
+    <rect width="64" height="64" fill="#13204a"/>
+    <path d="M0 0H38L22 64H0Z" fill="#c8102e"/>
+    <path d="M38 0h4L26 64h-4Z" fill="#fff"/>
+    <text x="5" y="45" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#ffd23f" stroke="#5a0715" stroke-width="1.5" paint-order="stroke">S</text>
+    <text x="28" y="45" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="30" fill="#fff" stroke="#08102a" stroke-width="1.5" paint-order="stroke">M</text>
+  </g>
+</svg>

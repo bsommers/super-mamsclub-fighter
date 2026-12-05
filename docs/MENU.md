@@ -1,5 +1,22 @@
 # Start / pause menu
 
+## In this game
+
+`src/main.js` configures the factory menu with these items:
+
+| View | Items |
+|---|---|
+| Title | **Arcade**, Versus (1P vs 2P, 1P vs CPU, CPU vs CPU), Training, Play Quick Match, Controls, Options, Credits |
+| Pause (in a fight) | Resume, Training Settings (training only), Controls, Options, Exit to Main Menu |
+| Options | CPU difficulty 1-8, rounds to win (1, 2, 3), round time (30, 60, 99 s), graphics quality, volumes, **Remap controls** (keys for P1/P2, pad buttons) |
+| Training Settings | dummy behaviour (stand, crouch, jump, block, crouch block, CPU), infinite health, infinite meter, input display, apply & reset |
+
+The fighting-game screens (character select, stage select, VS splash, results, continue, endings, credits) are not part of this menu:
+they live in `src/ui/screens.js`. The title screen runs CPU-vs-CPU attract fights behind the menu. Menu input: arrows/WASD, Enter/Space
+or any punch to confirm, Esc or HK to go back, pad A/B; `P` or Esc pauses a fight.
+
+The rest of this page documents the generic factory menu module.
+
 Every `factory new --web` game ships a generic, accessible start/pause menu: `src/ui/startmenu.js` (DOM overlay) styled by `style.css`, wired in `src/main.js`.
 It works with mouse, touch (iPhone, iPad, Android), and keyboard (PC, Mac, iPad hardware keyboard).
 

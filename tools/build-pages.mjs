@@ -39,7 +39,7 @@ mkdirSync(OUT, { recursive: true });
 cpSync(SITE, OUT, { recursive: true });
 const skip = (src) => { const r = relative(ROOT, src); return EXCLUDE.some((e) => r === e || r.startsWith(e + '/')) || /(^|\/)\.[^/]+$/.test(r) && !r.endsWith('.nojekyll'); };
 for (const p of PLAY) cpSync(join(ROOT, p), join(OUT, 'play', p), { recursive: true, filter: (s) => !skip(s) });
-const md = ['README.md', 'ARCHITECTURE.md', ...(existsSync(join(ROOT, 'docs')) ? readdirSync(join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`) : [])];
+const md = ['README.md', 'ARCHITECTURE.md', 'CHANGELOG.md', 'CREDITS.md', ...(existsSync(join(ROOT, 'docs')) ? readdirSync(join(ROOT, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`) : [])];
 for (const f of md) if (existsSync(join(ROOT, f))) { mkdirSync(dirname(join(OUT, 'md', f)), { recursive: true }); cpSync(join(ROOT, f), join(OUT, 'md', f)); }
 writeFileSync(join(OUT, '.nojekyll'), '');
 let files = 0, bytes = 0;

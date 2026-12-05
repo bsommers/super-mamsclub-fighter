@@ -1,0 +1,85 @@
+{
+  "id": "toilet-hat",
+  "name": "Toilet Hat",
+  "description": "Bald janitor-brawler in olive coveralls wearing a porcelain toilet as a hat; fights with a red plunger",
+  "height": 1.8,
+  "species": "human",
+  "proportions": {
+    "legLength": 0.46,
+    "torsoLength": 0.3,
+    "headRadius": 0.088,
+    "shoulderWidth": 0.25,
+    "hipWidth": 0.12,
+    "chest": 1.08,
+    "waist": 1.1,
+    "belly": 1.25,
+    "hips": 1.05,
+    "armThickness": 1.1,
+    "legThickness": 1.05,
+    "handSize": 1.05,
+    "footSize": 1.1
+  },
+  "materials": {
+    "skin": {
+      "color": "#d9a27c",
+      "roughness": 0.75
+    },
+    "coverall": {
+      "color": "#5f6e3c",
+      "roughness": 0.75,
+      "pattern": [
+        {
+          "type": "front",
+          "color": "#4f5d31",
+          "width": 0.12
+        }
+      ]
+    },
+    "boot": {
+      "color": "#3a2618",
+      "roughness": 0.5
+    },
+    "brow": {
+      "color": "#4a3324",
+      "roughness": 0.7
+    }
+  },
+  "body": {
+    "torso": "coverall",
+    "arms": "coverall",
+    "legs": "coverall",
+    "hands": "skin",
+    "feet": "boot",
+    "neck": "skin",
+    "head": "skin"
+  },
+  "head": {
+    "eyes": {
+      "size": 0.013,
+      "spacing": 0.032,
+      "iris": "#3a2a1a"
+    },
+    "brows": "angry",
+    "browMaterial": "brow",
+    "stubble": "#8c6a54",
+    "mouth": true
+  },
+  "boots": {
+    "material": "boot",
+    "height": 0.09
+  },
+  "belt": {
+    "material": "#3a2618",
+    "buckle": "#c9ccd2"
+  },
+  "hat": {
+    "type": "toilet",
+    "water": "#4fa3d9",
+    "size": 1.35
+  },
+  "prop": {
+    "type": "plunger",
+    "hand": "r",
+    "length": 0.48
+  }
+}

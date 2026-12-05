@@ -1,0 +1,524 @@
+{
+  "ned": {
+    "file": "assets/models/ned.glb",
+    "rig": "mixamo",
+    "height": 1.7,
+    "forward": "+Z",
+    "bones": {
+      "hips": "mixamorig:Hips",
+      "spine": "mixamorig:Spine",
+      "chest": "mixamorig:Spine2",
+      "neck": "mixamorig:Neck",
+      "head": "mixamorig:Head",
+      "lUpperArm": "mixamorig:LeftArm",
+      "lForearm": "mixamorig:LeftForeArm",
+      "lHand": "mixamorig:LeftHand",
+      "rUpperArm": "mixamorig:RightArm",
+      "rForearm": "mixamorig:RightForeArm",
+      "rHand": "mixamorig:RightHand",
+      "lThigh": "mixamorig:LeftUpLeg",
+      "lShin": "mixamorig:LeftLeg",
+      "lFoot": "mixamorig:LeftFoot",
+      "rThigh": "mixamorig:RightUpLeg",
+      "rShin": "mixamorig:RightLeg",
+      "rFoot": "mixamorig:RightFoot",
+      "tail": null
+    },
+    "clips": {
+      "idle": null,
+      "walk": "Walking",
+      "run": "Running",
+      "win": "All_Night_Dance",
+      "special": null,
+      "intro": null
+    },
+    "allClips": [
+      "Running",
+      "Walking",
+      "All_Night_Dance"
+    ],
+    "tint": "#3a6fd8",
+    "source": "Ned the Pharmacist model from pharma3D (owner bsommers); Mixamo rig and clips"
+  },
+  "pete": {
+    "file": "assets/models/pete.glb",
+    "rig": "rigify",
+    "height": 1.7,
+    "forward": "+Z",
+    "bones": {
+      "hips": "spine",
+      "spine": "spine.001",
+      "chest": "spine.003",
+      "neck": "spine.004",
+      "head": "spine.005",
+      "lUpperArm": "upper_arm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upper_arm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": null
+    },
+    "clips": {
+      "idle": null,
+      "walk": "Walking",
+      "run": "Running",
+      "win": null,
+      "special": "Boxing_Practice",
+      "intro": null
+    },
+    "allClips": [
+      "Running",
+      "Walking",
+      "Boxing_Practice"
+    ],
+    "tint": "#7d6a5a",
+    "source": "Colbdysseus character models by Bill Sommers (Meshy AI from the author's own artwork; colbdysseus/assets/meshy/LICENSE.md: CC-BY-4.0, relicensed CC0 here by the owner pending sign-off)"
+  },
+  "super-colby": {
+    "file": "assets/models/super-colby.glb",
+    "rig": "rigify",
+    "height": 1.7,
+    "forward": "+Z",
+    "bones": {
+      "hips": "spine",
+      "spine": "spine.001",
+      "chest": "spine.003",
+      "neck": "spine.004",
+      "head": "spine.005",
+      "lUpperArm": "upper_arm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upper_arm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": null
+    },
+    "clips": {
+      "idle": null,
+      "walk": "Walking",
+      "run": "Running",
+      "win": null,
+      "special": "_360_Power_Spin_Jump",
+      "intro": "Angry_Stomp"
+    },
+    "allClips": [
+      "Running",
+      "Walking",
+      "_360_Power_Spin_Jump",
+      "Angry_Stomp",
+      "air_squat"
+    ],
+    "tint": "#d82f2f",
+    "source": "Colbdysseus character models by Bill Sommers (Meshy AI; colbdysseus/assets/meshy/LICENSE.md: CC-BY-4.0, relicensed CC0 here by the owner pending sign-off)"
+  },
+  "lady-melanie": {
+    "file": "assets/models/lady-melanie.glb",
+    "rig": "rigify",
+    "height": 1.7,
+    "forward": "+Z",
+    "bones": {
+      "hips": "spine",
+      "spine": "spine.001",
+      "chest": "spine.003",
+      "neck": "spine.004",
+      "head": "spine.005",
+      "lUpperArm": "upper_arm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upper_arm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": null
+    },
+    "clips": {
+      "idle": null,
+      "walk": "Walking",
+      "run": "Running",
+      "win": null,
+      "special": "air_squat",
+      "intro": null
+    },
+    "allClips": [
+      "Walking",
+      "Running",
+      "air_squat"
+    ],
+    "tint": "#2a7fa8",
+    "source": "Colbdysseus character models by Bill Sommers (Meshy AI 'Toilet_Hat_Character_Sheet' export of Lady Melanie, clips merged; CC-BY-4.0 upstream, relicensed CC0 here by the owner pending sign-off)"
+  },
+  "dumb-bunny": {
+    "file": "assets/models/dumb-bunny.glb",
+    "rig": "parts",
+    "height": 0.1848,
+    "forward": "+Z",
+    "bones": {
+      "hips": "DumbBunny_Torso.001",
+      "spine": null,
+      "chest": "DumbBunny_Torso.001",
+      "neck": null,
+      "head": "DumbBunny_Hood.001",
+      "lUpperArm": "DumbBunny_Arm_L.001",
+      "lForearm": null,
+      "lHand": null,
+      "rUpperArm": "DumbBunny_Arm_R.001",
+      "rForearm": null,
+      "rHand": null,
+      "lThigh": "DumbBunny_Foot_L.001",
+      "lShin": null,
+      "lFoot": null,
+      "rThigh": "DumbBunny_Foot_R.001",
+      "rShin": null,
+      "rFoot": null,
+      "tail": null
+    },
+    "clips": {
+      "idle": null,
+      "walk": null,
+      "run": null,
+      "win": null,
+      "special": null,
+      "intro": null
+    },
+    "allClips": [],
+    "tint": "#f0a6c0",
+    "source": "Dumb Bunny model from github.com/bsommers/dumb-bunny via dumb-bunny-assets (CC0-1.0, owner sign-off 2026-12-02)",
+    "attach": {
+      "head": [
+        "DumbBunny_Face_Repaired.001",
+        "DumbBunny_Ear_L.001",
+        "DumbBunny_Ear_R.001"
+      ]
+    }
+  },
+  "fatniss": {
+    "file": "assets/models/fatniss.glb",
+    "rig": "skinned",
+    "height": 0.6589,
+    "forward": "+Z",
+    "bones": {
+      "hips": "Spine1",
+      "spine": "Spine2",
+      "chest": "Spine3",
+      "neck": "Neck",
+      "head": "Head",
+      "lUpperArm": "FrontL_Upper",
+      "lForearm": "FrontL_Lower",
+      "lHand": null,
+      "rUpperArm": "FrontR_Upper",
+      "rForearm": "FrontR_Lower",
+      "rHand": null,
+      "lThigh": "HindL_Upper",
+      "lShin": "HindL_Lower",
+      "lFoot": null,
+      "rThigh": "HindR_Upper",
+      "rShin": "HindR_Lower",
+      "rFoot": null,
+      "tail": "Tail1"
+    },
+    "clips": {
+      "idle": "Idle",
+      "walk": null,
+      "run": "Run",
+      "win": null,
+      "special": "Shoot",
+      "intro": null
+    },
+    "allClips": [
+      "Idle",
+      "Run",
+      "Shoot"
+    ],
+    "tint": "#4f7a3a",
+    "source": "Fatniss Colberdeen from cheesemageddon (cheesemageddon-assets, CC0-1.0, original work by the Cheesemageddon team)"
+  },
+  "toilet-hat": {
+    "file": "assets/models/toilet-hat.glb",
+    "rig": "skinned",
+    "height": 1.8,
+    "forward": "+Z",
+    "bones": {
+      "hips": "hips",
+      "spine": "spine",
+      "chest": "chest",
+      "neck": "neck",
+      "head": "head",
+      "lUpperArm": "upperArm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upperArm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": null
+    },
+    "clips": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": null,
+      "win": "win",
+      "special": null,
+      "intro": null
+    },
+    "allClips": [
+      "idle",
+      "walk",
+      "win"
+    ],
+    "tint": "#6a7a3f",
+    "source": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/toilet-hat.json (original, CC0)"
+  },
+  "fencing-ferret": {
+    "file": "assets/models/fencing-ferret.glb",
+    "rig": "parts",
+    "height": 1.5347,
+    "forward": "+Z",
+    "bones": {
+      "hips": "Ferret_Torso_Breeches",
+      "spine": null,
+      "chest": "Ferret_Torso",
+      "neck": null,
+      "head": "Ferret_Head",
+      "lUpperArm": "Ferret_Arm_L",
+      "lForearm": null,
+      "lHand": "Ferret_Hand_L",
+      "rUpperArm": "Ferret_Arm_R",
+      "rForearm": null,
+      "rHand": "Ferret_Hand_R",
+      "lThigh": "Ferret_Leg_L",
+      "lShin": null,
+      "lFoot": "Ferret_Foot_L",
+      "rThigh": "Ferret_Leg_R",
+      "rShin": null,
+      "rFoot": "Ferret_Foot_R",
+      "tail": "Ferret_Tail"
+    },
+    "clips": {
+      "idle": null,
+      "walk": null,
+      "run": null,
+      "win": null,
+      "special": null,
+      "intro": null
+    },
+    "allClips": [],
+    "tint": "#c8202a",
+    "source": "Fencing Ferret from dumb-bunny-assets (procedural, CC0-1.0, owner sign-off 2026-12-02); part nodes renamed for posing",
+    "attach": {
+      "chest": [
+        "Ferret_Torso_Belt"
+      ],
+      "head": [
+        "Ferret_Head_Snout",
+        "Ferret_Head_Nose",
+        "Ferret_Head_Cheeks",
+        "Ferret_Head_Ear_R",
+        "Ferret_Head_EyeR_1",
+        "Ferret_Head_EyeR_2",
+        "Ferret_Head_EyeR_3",
+        "Ferret_Head_EyeR_4",
+        "Ferret_Head_EyeR_5",
+        "Ferret_Head_Ear_L",
+        "Ferret_Head_EyeL_1",
+        "Ferret_Head_EyeL_2",
+        "Ferret_Head_EyeL_3",
+        "Ferret_Head_EyeL_4",
+        "Ferret_Head_EyeL_5",
+        "Ferret_Head_Mask",
+        "Ferret_Head_MaskGrill"
+      ],
+      "lHand": [
+        "Ferret_Hand_L_Foil",
+        "Ferret_Hand_L_Guard"
+      ]
+    }
+  },
+  "cujo": {
+    "file": "assets/models/cujo.glb",
+    "rig": "skinned",
+    "height": 1.9,
+    "forward": "+Z",
+    "bones": {
+      "hips": "hips",
+      "spine": "spine",
+      "chest": "chest",
+      "neck": "neck",
+      "head": "head",
+      "lUpperArm": "upperArm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upperArm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": "tail"
+    },
+    "clips": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": null,
+      "win": "win",
+      "special": null,
+      "intro": null
+    },
+    "allClips": [
+      "idle",
+      "walk",
+      "win"
+    ],
+    "tint": "#d01820",
+    "source": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/cujo.json (original, CC0)"
+  },
+  "tripper-dipper": {
+    "file": "assets/models/tripper-dipper.glb",
+    "rig": "skinned",
+    "height": 1.68,
+    "forward": "+Z",
+    "bones": {
+      "hips": "hips",
+      "spine": "spine",
+      "chest": "chest",
+      "neck": "neck",
+      "head": "head",
+      "lUpperArm": "upperArm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upperArm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": "tail"
+    },
+    "clips": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": null,
+      "win": "win",
+      "special": null,
+      "intro": null
+    },
+    "allClips": [
+      "idle",
+      "walk",
+      "win"
+    ],
+    "tint": "#109a3c",
+    "source": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/tripper-dipper.json (original, CC0; the ring emblem is original)"
+  },
+  "jesse": {
+    "file": "assets/models/jesse.glb",
+    "rig": "skinned",
+    "height": 3.2825,
+    "forward": "-Z",
+    "bones": {
+      "hips": "Hips",
+      "spine": "Spine",
+      "chest": "Chest",
+      "neck": "Neck",
+      "head": "Head",
+      "lUpperArm": "FrontUpper.L",
+      "lForearm": "FrontLower.L",
+      "lHand": "FrontPaw.L",
+      "rUpperArm": "FrontUpper.R",
+      "rForearm": "FrontLower.R",
+      "rHand": "FrontPaw.R",
+      "lThigh": "HindUpper.L",
+      "lShin": "HindLower.L",
+      "lFoot": "HindPaw.L",
+      "rThigh": "HindUpper.R",
+      "rShin": "HindLower.R",
+      "rFoot": "HindPaw.R",
+      "tail": "Tail1"
+    },
+    "clips": {
+      "idle": "idle",
+      "walk": null,
+      "run": null,
+      "win": "outro",
+      "special": "special",
+      "intro": "summon_intro"
+    },
+    "allClips": [
+      "idle",
+      "outro",
+      "special",
+      "summon_intro"
+    ],
+    "tint": "#8fa6c8",
+    "source": "Jesse from cheesemageddon (cheesemageddon-assets, CC0-1.0, original work by the Cheesemageddon team)"
+  },
+  "kujo": {
+    "file": "assets/models/kujo.glb",
+    "rig": "skinned",
+    "height": 1.95,
+    "forward": "+Z",
+    "bones": {
+      "hips": "hips",
+      "spine": "spine",
+      "chest": "chest",
+      "neck": "neck",
+      "head": "head",
+      "lUpperArm": "upperArm.L",
+      "lForearm": "forearm.L",
+      "lHand": "hand.L",
+      "rUpperArm": "upperArm.R",
+      "rForearm": "forearm.R",
+      "rHand": "hand.R",
+      "lThigh": "thigh.L",
+      "lShin": "shin.L",
+      "lFoot": "foot.L",
+      "rThigh": "thigh.R",
+      "rShin": "shin.R",
+      "rFoot": "foot.R",
+      "tail": "tail"
+    },
+    "clips": {
+      "idle": "idle",
+      "walk": "walk",
+      "run": null,
+      "win": "win",
+      "special": null,
+      "intro": null
+    },
+    "allClips": [
+      "idle",
+      "walk",
+      "win"
+    ],
+    "tint": "#6a0f14",
+    "source": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/kujo.json (original, CC0)"
+  }
+}

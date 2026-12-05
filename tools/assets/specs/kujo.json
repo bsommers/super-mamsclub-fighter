@@ -1,0 +1,117 @@
+{
+  "id": "kujo",
+  "name": "Kujo",
+  "description": "Cujo's evil twin and final boss: darker brindle coat, black cape with a red lining, spiked collar, glowing red eyes, fangs",
+  "height": 1.95,
+  "species": "dog",
+  "proportions": {
+    "legLength": 0.41,
+    "torsoLength": 0.31,
+    "headRadius": 0.118,
+    "shoulderWidth": 0.3,
+    "hipWidth": 0.13,
+    "chest": 1.42,
+    "waist": 1.15,
+    "belly": 1.15,
+    "hips": 1.1,
+    "armThickness": 1.45,
+    "legThickness": 1.3,
+    "handSize": 1.3,
+    "footSize": 1.25,
+    "headWidth": 1.08,
+    "armAngle": 16
+  },
+  "materials": {
+    "fur": {
+      "color": "#5c3d27",
+      "roughness": 0.9,
+      "pattern": [
+        {
+          "type": "brindle",
+          "color": "#1c120c",
+          "frequency": 18
+        },
+        {
+          "type": "front",
+          "color": "#7a5a3e",
+          "width": 0.32
+        }
+      ]
+    },
+    "muzzle": {
+      "color": "#120c0a",
+      "roughness": 0.8
+    },
+    "earFur": {
+      "color": "#160f0b",
+      "roughness": 0.9
+    },
+    "cape": {
+      "color": "#141214",
+      "roughness": 0.6
+    },
+    "capeLining": {
+      "color": "#b0101c",
+      "roughness": 0.6
+    },
+    "collar": {
+      "color": "#18120f",
+      "roughness": 0.45
+    },
+    "redEye": {
+      "color": "#d00000",
+      "emissive": "#ff0000",
+      "glow": 1.3,
+      "roughness": 0.3
+    }
+  },
+  "body": {
+    "torso": "fur",
+    "arms": "fur",
+    "legs": "fur",
+    "hands": "fur",
+    "feet": "fur",
+    "neck": "fur",
+    "head": "fur",
+    "tail": "fur"
+  },
+  "head": {
+    "snout": {
+      "length": 0.062,
+      "width": 0.066,
+      "height": 0.054,
+      "material": "muzzle"
+    },
+    "jowls": true,
+    "ears": {
+      "type": "floppy",
+      "length": 0.13,
+      "width": 0.075,
+      "material": "earFur"
+    },
+    "eyes": {
+      "size": 0.022,
+      "spacing": 0.042,
+      "iris": "redEye",
+      "glow": 1.3,
+      "sclera": "#1a0806"
+    },
+    "brows": "angry",
+    "fangs": true
+  },
+  "tail": {
+    "type": "short",
+    "length": 0.2,
+    "thickness": 1.1
+  },
+  "cape": {
+    "material": "cape",
+    "lining": "capeLining",
+    "length": 0.62,
+    "width": 1.05
+  },
+  "collar": {
+    "material": "collar",
+    "spikes": "#c9ccd2"
+  }
+}

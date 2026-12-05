@@ -1,0 +1,198 @@
+{
+  "library": "../super-mamsclub-fighter-assets",
+  "prefix": "super-mamsclub-fighter.",
+  "fighters": [
+    {
+      "id": "ned",
+      "name": "Ned the Pharmacist",
+      "tint": "#3a6fd8",
+      "source": {
+        "path": "../pharma3D/assets/chars/ned/ned_animated.glb"
+      },
+      "credit": "Ned the Pharmacist model from pharma3D (owner bsommers); Mixamo rig and clips",
+      "clips": {
+        "win": "All_Night_Dance"
+      }
+    },
+    {
+      "id": "pete",
+      "name": "Perring Parkway Pete",
+      "tint": "#7d6a5a",
+      "source": {
+        "path": "../colbdysseus/assets/meshy/Meshy_AI_Parkway_Pete_Remeshed_20261121_animated_blender_rigify_basic_human_All_animation.glb"
+      },
+      "credit": "Colbdysseus character models by Bill Sommers (Meshy AI from the author's own artwork; colbdysseus/assets/meshy/LICENSE.md: CC-BY-4.0, relicensed CC0 here by the owner pending sign-off)",
+      "clips": {
+        "special": "Boxing_Practice"
+      }
+    },
+    {
+      "id": "super-colby",
+      "name": "Super Colby",
+      "tint": "#d82f2f",
+      "source": {
+        "path": "../colbdysseus/assets/meshy/Meshy_AI_SuperColby_20261121_animated_blender_rigify_basic_human_All_animation.glb",
+        "patch": "patches/super-colby-emblem.mjs"
+      },
+      "credit": "Colbdysseus character models by Bill Sommers (Meshy AI; colbdysseus/assets/meshy/LICENSE.md: CC-BY-4.0, relicensed CC0 here by the owner pending sign-off)",
+      "clips": {
+        "special": "_360_Power_Spin_Jump",
+        "intro": "Angry_Stomp",
+        "win": null
+      },
+      "note": "The source's chest shield read like a real superhero 'S' shield (forbidden by ARCHITECTURE.md); patches/super-colby-emblem.mjs repaints it shirt-blue, flattens its relief and adds an original yellow paw-print badge skinned to the chest. The unpatched source stays in colbdysseus."
+    },
+    {
+      "id": "lady-melanie",
+      "name": "Lady Melanie",
+      "tint": "#2a7fa8",
+      "source": {
+        "path": "../colbdysseus/assets/meshy/melanie_merged.glb"
+      },
+      "credit": "Colbdysseus character models by Bill Sommers (Meshy AI 'Toilet_Hat_Character_Sheet' export of Lady Melanie, clips merged; CC-BY-4.0 upstream, relicensed CC0 here by the owner pending sign-off)",
+      "clips": {
+        "special": "air_squat"
+      }
+    },
+    {
+      "id": "dumb-bunny",
+      "name": "Dumb Bunny",
+      "tint": "#f0a6c0",
+      "source": {
+        "path": "../dumb-bunny-assets/assets/dumb-bunny.dumb-bunny/dumb-bunny.glb"
+      },
+      "credit": "Dumb Bunny model from github.com/bsommers/dumb-bunny via dumb-bunny-assets (CC0-1.0, owner sign-off 2026-12-02)",
+      "forward": "+Z",
+      "attach": {
+        "head": [
+          "DumbBunny_Face_Repaired.001",
+          "DumbBunny_Ear_L.001",
+          "DumbBunny_Ear_R.001"
+        ]
+      }
+    },
+    {
+      "id": "fatniss",
+      "name": "Fatniss Colberdeen",
+      "tint": "#4f7a3a",
+      "source": {
+        "path": "../cheesemageddon/assets/models/fatniss_colberdeen.glb"
+      },
+      "credit": "Fatniss Colberdeen from cheesemageddon (cheesemageddon-assets, CC0-1.0, original work by the Cheesemageddon team)",
+      "clips": {
+        "special": "Shoot"
+      }
+    },
+    {
+      "id": "toilet-hat",
+      "name": "Toilet Hat",
+      "tint": "#6a7a3f",
+      "source": {
+        "spec": "specs/toilet-hat.json"
+      },
+      "credit": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/toilet-hat.json (original, CC0)",
+      "note": "The Meshy 'Toilet_Hat_Character_Sheet' Walking/Running/air_squat GLBs were merged with anim.merge as asked; the result is byte-identical to melanie_merged.glb (it is Lady Melanie with a paper cup), so Toilet Hat is built procedurally instead (porcelain toilet hat, plunger)."
+    },
+    {
+      "id": "fencing-ferret",
+      "name": "Fencing Ferret",
+      "tint": "#c8202a",
+      "source": {
+        "path": "../dumb-bunny-assets/assets/dumb-bunny.fencing-ferret/fencing-ferret.glb",
+        "rename": [
+          "Ferret_Torso",
+          "Ferret_Torso_Belt",
+          "Ferret_Torso_Breeches",
+          "Ferret_Head",
+          "Ferret_Head_Snout",
+          "Ferret_Head_Nose",
+          "Ferret_Head_Cheeks",
+          "Ferret_Head_Ear_R",
+          "Ferret_Head_EyeR_1",
+          "Ferret_Head_EyeR_2",
+          "Ferret_Head_EyeR_3",
+          "Ferret_Head_EyeR_4",
+          "Ferret_Head_EyeR_5",
+          "Ferret_Head_Ear_L",
+          "Ferret_Head_EyeL_1",
+          "Ferret_Head_EyeL_2",
+          "Ferret_Head_EyeL_3",
+          "Ferret_Head_EyeL_4",
+          "Ferret_Head_EyeL_5",
+          "Ferret_Head_Mask",
+          "Ferret_Head_MaskGrill",
+          "Ferret_Arm_R",
+          "Ferret_Hand_R",
+          "Ferret_Arm_L",
+          "Ferret_Hand_L",
+          "Ferret_Hand_L_Foil",
+          "Ferret_Hand_L_Guard",
+          "Ferret_Leg_R",
+          "Ferret_Foot_R",
+          "Ferret_Leg_L",
+          "Ferret_Foot_L",
+          "Ferret_Tail"
+        ]
+      },
+      "credit": "Fencing Ferret from dumb-bunny-assets (procedural, CC0-1.0, owner sign-off 2026-12-02); part nodes renamed for posing",
+      "forward": "+Z",
+      "bones": {
+        "hips": "Ferret_Torso_Breeches",
+        "spine": null,
+        "chest": "Ferret_Torso",
+        "head": "Ferret_Head",
+        "lUpperArm": "Ferret_Arm_L",
+        "lHand": "Ferret_Hand_L",
+        "rUpperArm": "Ferret_Arm_R",
+        "rHand": "Ferret_Hand_R",
+        "lThigh": "Ferret_Leg_L",
+        "lFoot": "Ferret_Foot_L",
+        "rThigh": "Ferret_Leg_R",
+        "rFoot": "Ferret_Foot_R",
+        "tail": "Ferret_Tail"
+      },
+      "attachByPrefix": true
+    },
+    {
+      "id": "cujo",
+      "name": "Cujo",
+      "tint": "#d01820",
+      "source": {
+        "spec": "specs/cujo.json"
+      },
+      "credit": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/cujo.json (original, CC0)"
+    },
+    {
+      "id": "tripper-dipper",
+      "name": "Tripper Dipper",
+      "tint": "#109a3c",
+      "source": {
+        "spec": "specs/tripper-dipper.json"
+      },
+      "credit": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/tripper-dipper.json (original, CC0; the ring emblem is original)"
+    },
+    {
+      "id": "jesse",
+      "name": "Jesse",
+      "tint": "#8fa6c8",
+      "source": {
+        "path": "../cheesemageddon/assets/models/jesse.glb"
+      },
+      "credit": "Jesse from cheesemageddon (cheesemageddon-assets, CC0-1.0, original work by the Cheesemageddon team)",
+      "clips": {
+        "win": "outro",
+        "special": "special",
+        "intro": "summon_intro"
+      }
+    },
+    {
+      "id": "kujo",
+      "name": "Kujo",
+      "tint": "#6a0f14",
+      "source": {
+        "spec": "specs/kujo.json"
+      },
+      "credit": "Procedural model built by game-factory build-character-glb.mjs from tools/assets/specs/kujo.json (original, CC0)"
+    }
+  ]
+}

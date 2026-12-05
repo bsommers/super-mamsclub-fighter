@@ -179,3 +179,32 @@ test('in-game menu offers Controls and Exit to Main Menu; labels override the wo
   const c = mk({ labels: { quit: 'Leave level', quitConfirm: 'Leave' } }); c.menu.open('main'); find(c.body, 'Play').click(); c.menu.open('main');
   find(c.body, 'Leave level').click(); find(c.body, 'Leave').click(); assert.equal(c.calls.quit, 1);
 });
+
+test('custom items (when title/game), custom views, button options and play/restart labels', () => {
+  let arcade = 0;
+  const t = mk({
+    labels: { play: 'Play Quick Match' },
+    items: ['resume', { label: 'Arcade', when: 'title', primary: true, onClick: () => { arcade++; } }, { label: 'Versus', when: 'title', onClick: (api) => api.go('versus') },
+      'play', { label: 'Training Settings', when: 'game', onClick: () => {} }, 'options', 'quit'],
+    views: { versus: (api) => [api.el('h2', { textContent: 'Versus' }), api.btn('1P vs 2P', () => {}), api.back()] },
+    options: [{ type: 'button', label: 'Remap controls', onClick: (api) => api.go('versus') }],
+  });
+  t.menu.open('main');
+  assert.deepEqual(labels(t.menu, t.body), ['Arcade', 'Versus', 'Play Quick Match', 'Options']);
+  find(t.body, 'Arcade').click(); assert.equal(arcade, 1);
+  find(t.body, 'Versus').click();
+  assert.equal(t.menu.view, 'versus');
+  assert.deepEqual(labels(t.menu, t.body), ['1P vs 2P', '« Back']);
+  find(t.body, '« Back').click();
+  find(t.body, 'Options').click();
+  find(t.body, 'Remap controls').click(); assert.equal(t.menu.view, 'versus');
+  t.setInGame(true); t.menu.open('main');
+  assert.deepEqual(labels(t.menu, t.body), ['Resume', 'Restart', 'Training Settings', 'Options', 'Exit to Main Menu']);
+});
+
+test('controls may be a function (live remapped keys)', () => {
+  let k = 'W';
+  const t = mk({ controls: () => [[k, 'Up']] });
+  t.menu.open('controls'); assert.match(t.body.text, /W/);
+  k = 'Q'; t.menu.open('controls'); assert.match(t.body.text, /Q/);
+});

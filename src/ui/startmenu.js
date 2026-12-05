@@ -20,7 +20,7 @@ export function safeClose(state, resumed, onResume) {
 /** Button/heading text. Override any key with opts.labels, e.g. { quit: 'Leave level' }. */
 export const DEFAULT_LABELS = Object.freeze({
   quit: 'Exit to Main Menu', quitTitle: 'Exit to the main menu?', quitBody: 'Progress in this run is lost.', quitConfirm: 'Exit to Main Menu',
-  cancel: 'Cancel', exit: 'Exit Game',
+  cancel: 'Cancel', exit: 'Exit Game', play: 'Play', restart: 'Restart', paused: 'PAUSED',
 });
 export const DEFAULT_ITEMS = Object.freeze(['resume', 'play', 'levels', 'controls', 'options', 'scores', 'quit']);
 
@@ -70,7 +70,7 @@ export function defaultScores(titles = {}) {
 export function createStartMenu(opts = {}) {
   const LEVELS = opts.levels ?? [];
   const TITLES = opts.titles ?? {};
-  const CONTROLS = opts.controls ?? DEFAULT_CONTROLS;
+  const CONTROLS = () => (typeof opts.controls === 'function' ? opts.controls() : opts.controls) ?? DEFAULT_CONTROLS;
   const TITLE = opts.title ?? 'GAME';
   const L = { ...DEFAULT_LABELS, ...(opts.labels ?? {}) };
   const ITEMS = opts.items ?? DEFAULT_ITEMS;
@@ -131,15 +131,21 @@ export function createStartMenu(opts = {}) {
     });
     return el('div', { class: 'row' }, el('span', { textContent: d.label }), b);
   }
-  const optionRow = (d) => (d.type === 'slider' ? slider(d) : d.type === 'choice' ? choice(d) : toggle(d));
+  const optionRow = (d) => (d.type === 'slider' ? slider(d) : d.type === 'choice' ? choice(d)
+    : d.type === 'button' ? btn(d.label, () => d.onClick?.(api), d.cls ?? '') : toggle(d));
 
   function mainItems() {
     const inGame = canResume();
     const out = [];
     for (const id of ITEMS) {
+      if (id && typeof id === 'object') { // custom item {label, onClick(api), when:'title'|'game'|'always', primary}
+        const when = id.when ?? 'always';
+        if (when === 'always' || (when === 'game') === inGame) out.push(btn(typeof id.label === 'function' ? id.label() : id.label, () => id.onClick?.(api), id.primary ? 'primary' : (id.cls ?? '')));
+        continue;
+      }
       if (id === 'resume' && inGame) out.push(btn('Resume', () => close(true), 'primary'));
       else if (id === 'play') {
-        out.push(btn(inGame ? 'Restart' : 'Play', () => opts.onPlay?.(opts.currentId ?? LEVELS[0]), inGame ? '' : 'primary'));
+        out.push(btn(inGame ? L.restart : L.play, () => opts.onPlay?.(opts.currentId ?? LEVELS[0]), inGame || opts.playPrimary === false ? '' : 'primary'));
       } else if (id === 'levels' && LEVELS.length) out.push(btn('Levels', () => go('levels')));
       else if (id === 'controls') out.push(btn('Controls', () => go('controls')));
       else if (id === 'options') out.push(btn('Options', () => go('options')));
@@ -155,7 +161,7 @@ export function createStartMenu(opts = {}) {
     const kids = [];
     if (view === 'main') {
       if (opts.logo && !canResume()) kids.push(el('img', { class: 'logo', src: opts.logo, alt: TITLE }));
-      kids.push(el('h1', { textContent: canResume() ? 'PAUSED' : TITLE.toUpperCase() }));
+      kids.push(el('h1', { textContent: canResume() ? L.paused : TITLE.toUpperCase() }));
       if (opts.tagline) kids.push(el('p', { class: 'tag', textContent: opts.tagline }));
       kids.push(...mainItems());
     } else if (view === 'levels') {
@@ -165,7 +171,7 @@ export function createStartMenu(opts = {}) {
     } else if (view === 'controls') {
       kids.push(el('h2', { textContent: 'Controls' }));
       const t = el('table', { class: 'ctl' });
-      for (const [k, v] of CONTROLS) t.append(el('tr', {}, el('th', { textContent: k }), el('td', { textContent: v })));
+      for (const [k, v] of CONTROLS()) t.append(el('tr', {}, el('th', { textContent: k }), el('td', { textContent: v })));
       kids.push(t, back());
     } else if (view === 'options') {
       kids.push(el('h2', { textContent: 'Options' }), ...OPTIONS.map(optionRow), back());
@@ -188,6 +194,8 @@ export function createStartMenu(opts = {}) {
       if (!groups.length) kids.push(el('p', { class: 'tag', textContent: 'No runs yet. Play to set a score.' }));
       if (SCORES.clear) kids.push(btn('Clear scores', () => { SCORES.clear(); render(); }, 'sub'));
       kids.push(back());
+    } else if (opts.views && Object.hasOwn(opts.views, view)) { // custom view: (api) => [nodes]
+      kids.push(...(opts.views[view](api) ?? []));
     } else if (view === 'confirm-quit') {
       kids.push(
         el('h2', { textContent: L.quitTitle }),
@@ -196,6 +204,8 @@ export function createStartMenu(opts = {}) {
         btn(L.cancel, () => go('main')),
       );
     }
+    root.setAttribute('data-view', view);
+    root.setAttribute('data-ingame', canResume() ? '1' : '0');
     root.replaceChildren(el('div', { class: 'panel' }, ...kids));
     const first = root.querySelector('.primary') ?? root.querySelector('button');
     first?.focus();
@@ -245,8 +255,11 @@ export function createStartMenu(opts = {}) {
     return false; // Enter/Space activate the focused button natively
   }
 
-  return {
+  const api = {
     open: openMenu,
+    go,
+    render: () => render(),
+    btn, back, el, optionRow,
     close,
     handleKey,
     refresh: syncPause, // call after canResume() changes while the menu is closed (e.g. game started/ended)
@@ -255,6 +268,7 @@ export function createStartMenu(opts = {}) {
     get view() { return view; },
     toggle() { menuState.open ? (canResume() && close(true)) : openMenu('main'); },
   };
+  return api;
 }
 
 /** Wire handleKey to a keydown target (default window): `attachMenuKeys(menu)`. Returns a detach function. */

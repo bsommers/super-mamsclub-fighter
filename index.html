@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1530">
 <title>Super Mams Club Fighter</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="stage"><canvas id="game" width="960" height="540"></canvas></div>
+<div id="stage"><canvas id="game" width="1280" height="720" aria-label="Fight view"></canvas></div>
 <noscript><p>Super Mams Club Fighter needs JavaScript (ES modules).</p></noscript>
 <script type="module" src="src/main.js"></script>
 </body>

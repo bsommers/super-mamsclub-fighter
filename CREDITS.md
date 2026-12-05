@@ -23,7 +23,7 @@ generated with Meshy AI from the author's artwork, licensed CC-BY-4.0."* The ful
 notes are in [super-mamsclub-fighter-assets](https://github.com/bsommers/super-mamsclub-fighter-assets) (see its `ATTRIBUTION.md`).
 
 ## Everything else
-- Stages, crowds, props, signage and effects: generated at runtime with three.js primitives and canvas textures (this repo, MIT).
-- Sound effects and music: procedural WebAudio (this repo, MIT).
+- Stages, crowds, props, signage and effects: generated at runtime with three.js primitives and canvas textures (this repo, Apache-2.0).
+- Sound effects and music: procedural WebAudio (this repo, Apache-2.0).
 - [three.js](https://threejs.org/) r187, vendored in `vendor/three/`: MIT, © 2010-2026 three.js authors.
 - game-factory scaffold, kits and tools: MIT.

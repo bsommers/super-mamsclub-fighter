@@ -154,6 +154,6 @@ Details: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) and [docs/LEARNINGS.md](docs
 
 ## Credits and licence
 
-Code: **MIT** ([LICENSE](LICENSE)). Models: **Perring Parkway Pete, Super Colby and Lady Melanie** 3D models by **Bill Sommers**,
+Code: **Apache-2.0** ([LICENSE](LICENSE)). Models: **Perring Parkway Pete, Super Colby and Lady Melanie** 3D models by **Bill Sommers**,
 generated with Meshy AI from the author's artwork, **CC-BY-4.0**; every other model is CC0-1.0. three.js is MIT (© three.js authors).
 Full list: [CREDITS.md](CREDITS.md). All character names, move names and stories are original parody.

@@ -2,6 +2,11 @@
 
 All notable changes to Super Mams Club Fighter. Dates are UTC.
 
+## [Unreleased]
+
+- Code relicensed from MIT to Apache-2.0 (model licences unchanged).
+- Fighters no longer overlap at close range: models are drawn at the sim's collision height, and the posed bodies are kept apart (`src/render/separate.js`).
+
 ## [0.1.0] - 2026-12-05
 
 First playable release.

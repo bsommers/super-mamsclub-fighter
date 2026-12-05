@@ -15,5 +15,6 @@
     "tracker": "TRACKER_ROOT=$PWD node tools/swarm-tracker/dashboard/server.mjs",
     "plan": "TRACKER_ROOT=$PWD node tools/swarm-tracker/bin/swarm-plan.mjs",
     "test": "node scripts/test.mjs"
-  }
+  },
+  "license": "Apache-2.0"
 }

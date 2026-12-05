@@ -106,6 +106,6 @@ The three CC-BY-4.0 models may be reused if you credit them, for example: *"Perr
 models by Bill Sommers, generated with Meshy AI from the author's artwork, CC-BY-4.0."* The full list is in [CREDITS.md](../CREDITS.md)
 and the library's `ATTRIBUTION.md`.
 
-The game's code is MIT ([LICENSE](../LICENSE)); the licences above cover the model files. Nothing in the game uses real brands, logos or
+The game's code is Apache-2.0 ([LICENSE](../LICENSE)); the licences above cover the model files. Nothing in the game uses real brands, logos or
 superhero emblems: Super Colby's source model carried a chest shield that read like one, so `tools/assets/patches/super-colby-emblem.mjs`
 repaints it and adds an original paw-print badge.

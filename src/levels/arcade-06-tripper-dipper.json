@@ -1,0 +1,10 @@
+{
+  "id": "arcade-06-tripper-dipper",
+  "title": "Match 6: Tripper Dipper",
+  "p1": "ned",
+  "p2": "tripper-dipper",
+  "stage": "rafters-rooftop",
+  "cpuLevel": 5,
+  "rounds": 2,
+  "roundTime": 99
+}

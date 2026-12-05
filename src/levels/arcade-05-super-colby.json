@@ -1,0 +1,10 @@
+{
+  "id": "arcade-05-super-colby",
+  "title": "Match 5: Super Colby",
+  "p1": "ned",
+  "p2": "super-colby",
+  "stage": "rafters-rooftop",
+  "cpuLevel": 4,
+  "rounds": 2,
+  "roundTime": 99
+}

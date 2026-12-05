@@ -1,0 +1,11 @@
+{
+  "id": "arcade-09-jesse",
+  "title": "Match 9: Jesse",
+  "p1": "ned",
+  "p2": "jesse",
+  "stage": "christmas-trees",
+  "cpuLevel": 7,
+  "rounds": 2,
+  "roundTime": 99,
+  "boss": true
+}

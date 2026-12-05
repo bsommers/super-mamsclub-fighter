@@ -1,70 +1,89 @@
-// Reference sim (stub): reach the goal while patrolling enemies bounce up and down their column. Pure, deterministic, DOM-free,
-// so botplay/balance run it headless. Replace with the real game but keep the contract (docs/BOTPLAY.md):
-//   createGame({seed, level, bus}) -> { update(dt, input), snapshot(), clone(), t, score, outcome }
-//   input = {dx, dy} in [-1,1]; outcome = null | {win:boolean, reason:string}; snapshot().player = {x, y, hp}.
-import { TUNING } from '../core/defs.js';
+// Game wrapper (ARCHITECTURE.md §4.5) over the generic engine src/lib/fighter2d.js, keeping the factory BOTPLAY contract
+// (docs/BOTPLAY.md): createGame({seed, level, bus}) -> { update(dt, input), snapshot(), clone(), t, ticks, score, outcome }.
+// level = a ladder entry { id, p1, p2, stage, cpuLevel, rounds, roundTime, p2human? } (src/data/ladder.js, src/levels/*.json).
+// `input` is P1's held input (with level.p2human: [inP1, inP2]); P2 is driven by src/sim/cpu.js. outcome = {win: P1 won, reason}.
+// Pure, deterministic, DOM-free.
+import { createMatch } from '../lib/fighter2d.js';
+import { getFighter } from '../data/roster.js';
+import { getStage } from '../data/stages.js';
+import { LADDER } from '../data/ladder.js';
+import { createCpu } from './cpu.js';
 
-// Same data as levels/level01.json (a test keeps them identical). The browser imports this: no fetch/JSON needed in the single-file build.
-export const DEFAULT_LEVEL = Object.freeze({
-  id: 'level01', title: 'Level 1', width: 20, height: 12, playerHp: 2,
-  player: { x: 1, y: 6 }, goal: { x: 19, y: 6 },
-  entities: [{ x: 5, y: 2, hp: 1, speed: 3, count: 4 }, { x: 10, y: 8, hp: 1, speed: 4, count: 4 }, { x: 15, y: 4, hp: 1, speed: 3.5, count: 4 }],
-});
+/** The first arcade match (the browser default; same data as src/levels/arcade-01-*.json). */
+export const DEFAULT_LEVEL = Object.freeze({ ...LADDER[0] });
+const DIFF_SHIFT = { easy: -2, medium: 0, hard: 1, insane: 2 };
+export const cpuLevelFor = (level) => Math.max(1, Math.min(8, (level.cpuLevel ?? 4) + (DIFF_SHIFT[level.difficulty] ?? 0)));
 
-function rng(seed) { // mulberry32
-  let s = seed | 0;
-  return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+/**
+ * Versus / arcade session for the shell. cpu: [null|level, null|level] (null = human side, fed through update's inputs).
+ * Returns { update(dt, [inA, inB]), snapshot(), clone(), t, ticks, outcome (engine {winner, reason}), match, cpuLevels }.
+ */
+export function createMatchFromSelection({ seed = 1, p1 = 'ned', p2 = 'pete', stage, cpu = [null, 4], rounds = 2, roundTime = 99, introFrames = 90, bus = null, training = null } = {}) {
+  const st = getStage(stage ?? getFighter(p2).home);
+  const match = createMatch({ seed, fighters: [getFighter(p1), getFighter(p2)], stage: { halfWidth: st.halfWidth, maxGap: st.maxGap }, rounds, roundTime, introFrames, bus });
+  const cpus = cpu.map((lvl, i) => (lvl == null ? null : createCpu({ level: lvl, seed: (seed * 31 + i * 7919 + 1) >>> 0 })));
+  return wrapSession(match, cpus, { seed, p1, p2, stage: st.id, cpu: [...cpu], training: training ? { ...training } : null });
 }
-
-/** Build the initial plain-data state. Levels without width/height/player/goal/entities still play (trivial level). */
-export function initState(level, seed = 1) {
-  const W = level.width ?? 20, H = level.height ?? 12, rand = rng(seed);
-  const enemies = [];
-  for (const e of level.entities ?? []) {
-    const n = Math.max(1, Math.round(e.count ?? 1));
-    for (let i = 0; i < n; i++) {
-      enemies.push({ x: e.x, y: (((e.y ?? 0) + (i * H) / n) % H + H) % H, dir: rand() < 0.5 ? -1 : 1, speed: e.speed ?? 2, hp: e.hp ?? 1 });
-    }
+// Training dummy for P2 (when P2 is not a CPU): 'stand' | 'crouch' | 'jump' | 'block' (stand guard) | 'crouchBlock'.
+function dummyInput(mode, f) {
+  switch (mode) {
+    case 'crouch': return { x: 0, y: -1 };
+    case 'jump': return { x: 0, y: 1 };
+    case 'block': return { x: -f.face, y: 0 };
+    case 'crouchBlock': return { x: -f.face, y: -1 };
+    default: return { x: 0, y: 0 };
   }
-  const p = level.player ?? { x: 1, y: H / 2 }, goal = level.goal ?? { x: W - 1, y: H / 2 };
-  return { W, H, t: 0, score: 0, outcome: null, goal: { ...goal }, enemies, hitCount: 0, ticks: 0,
-    player: { x: p.x, y: p.y, hp: level.playerHp ?? TUNING.playerHp, inv: 0 } };
 }
-
-/** Advance a state by dt. Mutates `s`; returns the events that happened (['hit'|'win'|'lose']). */
-export function step(s, dt, input = {}) {
-  const ev = [];
-  if (s.outcome) return ev;
-  s.t += dt; s.ticks++;
-  let dx = Number.isFinite(input.dx) ? input.dx : 0, dy = Number.isFinite(input.dy) ? input.dy : 0;
-  const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
-  const p = s.player;
-  p.x = Math.min(s.W, Math.max(0, p.x + dx * TUNING.playerSpeed * dt));
-  p.y = Math.min(s.H, Math.max(0, p.y + dy * TUNING.playerSpeed * dt));
-  p.inv = Math.max(0, p.inv - dt);
-  for (const e of s.enemies) {
-    e.y += e.dir * e.speed * dt;
-    if (e.y < 0) { e.y = -e.y; e.dir = 1; } else if (e.y > s.H) { e.y = 2 * s.H - e.y; e.dir = -1; }
-    if (p.inv === 0 && Math.hypot(e.x - p.x, e.y - p.y) < TUNING.hitRadius) {
-      p.hp--; p.inv = TUNING.invuln; s.hitCount++; ev.push('hit');
-    }
+const BUSY = new Set(['hitstun', 'knockdown', 'thrown', 'dizzy', 'ko']);
+/** Training refills (mutates the match state between ticks, never inside the engine step). */
+function applyTraining(match, tr) {
+  const st = match.state;
+  if (st.phase === 'fight' && st.timer > 0) st.timer = Math.max(st.timer, 60 * 60);
+  for (const f of st.fighters) {
+    if (tr.infiniteMeter) f.meter = 1000;
+    if (tr.infiniteHealth && f.hp > 0 && (!BUSY.has(f.state) || f.hp < f.maxHp * 0.4)) f.hp = f.maxHp;
   }
-  if (p.hp <= 0) { s.outcome = { win: false, reason: 'dead' }; ev.push('lose'); }
-  else if (Math.hypot(s.goal.x - p.x, s.goal.y - p.y) < TUNING.goalRadius) {
-    s.outcome = { win: true, reason: 'goal' }; s.score = Math.round(1000 + p.hp * 100 - s.t * 10); ev.push('win');
-  }
-  return ev;
 }
-
-function wrap(s, bus) {
+function wrapSession(match, cpus, info) {
+  const tr = info.training;
   return {
-    update(dt, input) { for (const type of step(s, dt, input)) bus?.emit(type, { t: s.t, hp: s.player.hp }); },
-    snapshot: () => ({ t: s.t, world: { w: s.W, h: s.H }, player: { x: s.player.x, y: s.player.y, hp: s.player.hp }, goal: { ...s.goal }, enemies: s.enemies.map((e) => ({ x: e.x, y: e.y })), outcome: s.outcome }),
-    clone: () => wrap(structuredClone(s), null), // events off: the bot's lookahead must not fire sounds
-    get t() { return s.t; }, get score() { return s.score; }, get outcome() { return s.outcome; }, get ticks() { return s.ticks; },
+    info,
+    update(dt, inputs = []) {
+      const snap = cpus.some(Boolean) || tr?.dummy ? match.snapshot() : null;
+      const ins = [0, 1].map((i) => (cpus[i] ? cpus[i].next(snap, i) : i === 1 && tr?.dummy && tr.dummy !== 'human' ? dummyInput(tr.dummy, snap.fighters[1]) : inputs[i] ?? null));
+      match.update(dt, ins);
+      if (tr) applyTraining(match, tr);
+    },
+    snapshot: () => match.snapshot(),
+    clone: () => wrapSession(match.clone(), cpus.map((c) => (c ? createCpu({ level: c.level, state: c.getState() }) : null)), info),
+    get t() { return match.t; }, get ticks() { return match.ticks; }, get outcome() { return match.outcome; },
+    get match() { return match; }, cpuLevels: cpus.map((c) => c?.level ?? null),
   };
 }
 
 export function createGame({ seed = 1, level = DEFAULT_LEVEL, bus = null } = {}) {
-  return wrap(initState(level, seed), bus);
+  const lv = { ...DEFAULT_LEVEL, ...level };
+  const session = createMatchFromSelection({
+    seed, p1: lv.p1, p2: lv.p2, stage: lv.stage, cpu: [null, lv.p2human ? null : cpuLevelFor(lv)],
+    rounds: lv.rounds ?? 2, roundTime: lv.roundTime ?? 99, introFrames: lv.introFrames ?? 90, bus,
+  });
+  return wrapGame(session, lv);
+}
+function wrapGame(session, lv) {
+  const outcome = () => { const o = session.outcome; return o ? { win: o.winner === 0, reason: o.reason } : null; };
+  return {
+    level: lv,
+    update(dt, input) { session.update(dt, lv.p2human && Array.isArray(input) ? input : [input ?? null, null]); },
+    snapshot() {
+      const s = session.snapshot(), p = s.fighters[0];
+      return { ...s, level: lv.id, player: { x: p.x, y: p.y, hp: p.hp } };
+    },
+    clone: () => wrapGame(session.clone(), lv),
+    get t() { return session.t; }, get ticks() { return session.ticks; }, get outcome() { return outcome(); },
+    get score() {
+      const s = session.snapshot(), p = s.fighters[0];
+      return s.wins[0] * 1000 + Math.round((p.hp / p.maxHp) * 1000) + (s.outcome?.winner === 0 ? Math.max(0, 600 - Math.round(s.t * 2)) : 0);
+    },
+    get session() { return session; },
+  };
 }

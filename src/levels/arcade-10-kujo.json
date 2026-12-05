@@ -1,0 +1,11 @@
+{
+  "id": "arcade-10-kujo",
+  "title": "Match 10: Kujo",
+  "p1": "ned",
+  "p2": "kujo",
+  "stage": "rafters-rooftop",
+  "cpuLevel": 8,
+  "rounds": 2,
+  "roundTime": 99,
+  "boss": true
+}

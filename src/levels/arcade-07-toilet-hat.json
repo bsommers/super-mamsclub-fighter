@@ -1,0 +1,10 @@
+{
+  "id": "arcade-07-toilet-hat",
+  "title": "Match 7: Toilet Hat",
+  "p1": "ned",
+  "p2": "toilet-hat",
+  "stage": "tire-shop",
+  "cpuLevel": 6,
+  "rounds": 2,
+  "roundTime": 99
+}

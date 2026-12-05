@@ -1,0 +1,10 @@
+{
+  "id": "arcade-04-lady-melanie",
+  "title": "Match 4: Lady Melanie",
+  "p1": "ned",
+  "p2": "lady-melanie",
+  "stage": "food-court",
+  "cpuLevel": 4,
+  "rounds": 2,
+  "roundTime": 99
+}

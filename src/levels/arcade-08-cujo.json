@@ -1,0 +1,10 @@
+{
+  "id": "arcade-08-cujo",
+  "title": "Match 8: Cujo",
+  "p1": "ned",
+  "p2": "cujo",
+  "stage": "loading-docks",
+  "cpuLevel": 6,
+  "rounds": 2,
+  "roundTime": 99
+}

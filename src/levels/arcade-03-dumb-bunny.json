@@ -1,0 +1,10 @@
+{
+  "id": "arcade-03-dumb-bunny",
+  "title": "Match 3: Dumb Bunny",
+  "p1": "ned",
+  "p2": "dumb-bunny",
+  "stage": "christmas-trees",
+  "cpuLevel": 3,
+  "rounds": 2,
+  "roundTime": 99
+}

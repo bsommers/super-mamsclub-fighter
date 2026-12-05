@@ -1,0 +1,10 @@
+{
+  "id": "arcade-01-pete",
+  "title": "Match 1: Perring Parkway Pete",
+  "p1": "ned",
+  "p2": "pete",
+  "stage": "loading-docks",
+  "cpuLevel": 2,
+  "rounds": 2,
+  "roundTime": 99
+}

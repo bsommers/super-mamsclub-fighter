@@ -1,47 +1,58 @@
-// Reference bot: deterministic look-ahead. decide(g) -> {dx, dy}. It never stalls: every candidate plan is scored on the CLONED game
-// after `horizon` ticks, and progress toward the goal is part of the score, so the bot keeps advancing and only detours around danger.
-// (A force-sum bot, goal pull minus hazard push, parks at the equilibrium point and stalls; do not write that.)
-// skill: 0 = beeline (ignores hazards: the "novice"), 1 = short look-ahead, 2+ = longer look-ahead + wider plan family.
-// 0<skill<1 is humanised: with probability 1-skill a decision is a plain beeline (seeded, deterministic).
-import { DT } from '../core/defs.js';
+// Autopilot (docs/BOTPLAY.md, ARCHITECTURE.md §4.6): createBot({skill, seed}) -> { decide(game) -> P1 input }.
+// A strong CPU for P1 so botplay proves every ladder match is winnable. skill 0 = novice (a level-1 CPU), 0<skill<1 interpolates
+// the CPU level, skill >= 1 = the 'bot' profile (1-frame reactions, near-perfect guard) plus a look-ahead safety check:
+// before trusting the CPU's plan it simulates the CLONED game a few dozen frames ahead (the opponent CPU is deterministic, so
+// the clone is exact) and, if the plan gets it hit, tries guarding / jumping out instead and keeps the best. Deterministic, and it
+// never stalls: the CPU's neutral game always ends in an approach, and the look-ahead only overrides it for a few frames.
+import { createCpu } from './cpu.js';
 
-const DIRS = (() => { const a = []; for (let i = 0; i < 16; i++) a.push([Math.cos((i * Math.PI) / 8), Math.sin((i * Math.PI) / 8)]); a.push([0, 0]); return a; })();
-const near = (v) => Math.round(v * 1e6) / 1e6;
+const NEUTRAL = { x: 0, y: 0, lp: false, mp: false, hp: false, lk: false, mk: false, hk: false };
+const ACTIONABLE = new Set(['idle', 'walkF', 'walkB', 'crouch', 'block']);
 
 export function createBot({ skill = 1, seed = 1 } = {}) {
-  let s = (seed | 0) || 1; // tiny LCG, independent of the game's rng
-  const rand = () => { s = (Math.imul(s, 1664525) + 1013904223) | 0; return (s >>> 0) / 4294967296; };
-  const horizon = skill <= 0 ? 0 : Math.round(18 * Math.min(skill, 4) ** 0.8) + 6; // ticks looked ahead per plan
-  let hold = null; // [dx, dy, ticksLeft]: commit to a chosen direction for a few ticks (stable, cheap)
+  const level = skill >= 1 ? 'bot' : Math.max(1, Math.min(8, 1 + Math.round(skill * 7)));
+  const cpu = createCpu({ level, seed: (seed * 7 + 3) >>> 0 });
+  const horizon = skill >= 1 ? Math.round(22 + 6 * Math.min(skill, 3)) : 0;
+  let hold = null; // [input, framesLeft]
 
-  const beeline = (g) => { const { player: p, goal } = g.snapshot(); const d = Math.hypot(goal.x - p.x, goal.y - p.y) || 1; return { dx: (goal.x - p.x) / d, dy: (goal.y - p.y) / d }; };
-
-  function score(g, dx, dy, ticks) {
-    const sim = g.clone(), in0 = { dx, dy };
-    const hp0 = sim.snapshot().player.hp;
-    for (let i = 0; i < ticks && !sim.outcome; i++) {
-      // plan: hold the first direction for 1/3 of the horizon, then beeline (so a dodge is followed by progress, not another dodge)
-      sim.update(DT, i < ticks / 3 ? in0 : beeline(sim));
+  function hpDelta(g0, g) { const a = g0.fighters, b = g.snapshot().fighters; return { dealt: a[1].hp - b[1].hp, taken: a[0].hp - b[0].hp }; }
+  function simulate(game, first, plan) {
+    const g = game.clone(), s0 = game.snapshot(), c = plan === 'cpu' ? createCpu({ level, state: cpu.getState() }) : null;
+    for (let i = 0; i < horizon && !g.outcome; i++) {
+      const s = g.snapshot();
+      const inp = plan === 'cpu' ? c.next(s, 0) : i < first.frames ? first.input(s) : (s.fighters[0].state === 'block' ? first.input(s) : NEUTRAL);
+      g.update(1 / 60, inp);
     }
-    const a = sim.snapshot(), lost = hp0 - a.player.hp;
-    if (sim.outcome?.win) return 1e6 - sim.t;
-    if (sim.outcome) return -1e6;
-    return -lost * 1000 - Math.hypot(a.goal.x - a.player.x, a.goal.y - a.player.y);
+    const d = hpDelta(s0, g);
+    if (g.outcome) return g.outcome.winner === 0 ? 1e6 : -1e6;
+    return d.dealt - d.taken * 1.3;
   }
+  const back = (crouch) => (s) => ({ ...NEUTRAL, x: -s.fighters[0].face, y: crouch ? -1 : 0 });
+  const ALTS = [
+    { name: 'guardLow', frames: 99, input: back(true) },
+    { name: 'guardHigh', frames: 99, input: back(false) },
+    { name: 'jumpBack', frames: 2, input: (s) => ({ ...NEUTRAL, x: -s.fighters[0].face, y: 1 }) },
+    { name: 'jab', frames: 1, input: () => ({ ...NEUTRAL, lp: true }) },
+  ];
 
   return {
     skill,
-    decide(g) {
-      if (horizon === 0 || (skill < 1 && rand() > skill)) { hold = null; return beeline(g); }
-      if (hold && hold[2] > 0) { hold[2]--; return { dx: hold[0], dy: hold[1] }; }
-      const b = beeline(g);
-      let best = null, bestScore = -Infinity;
-      for (const [dx, dy] of [[b.dx, b.dy], ...DIRS]) { // beeline first: wins ties, so equal plans keep making progress
-        const v = near(score(g, dx, dy, horizon));
-        if (v > bestScore) { bestScore = v; best = [dx, dy]; }
+    decide(game) {
+      const s = game.snapshot();
+      if (horizon > 0 && s.phase === 'fight') {
+        if (hold && hold[1] > 0) { hold[1]--; return hold[0](game.snapshot()); }
+        const me = s.fighters[0], op = s.fighters[1];
+        const danger = Math.abs(op.x - me.x) < 300 || s.projectiles.some((p) => p.owner === 1);
+        if (danger && ACTIONABLE.has(me.state) && !(me.state === 'block' && me.animLen > me.animFrame)) {
+          const base = simulate(game, null, 'cpu');
+          if (base < 0) {
+            let best = null, bestV = base;
+            for (const alt of ALTS) { const v = simulate(game, alt, 'alt'); if (v > bestV + 1) { bestV = v; best = alt; } }
+            if (best) { cpu.clearPlan(); hold = [best.input, Math.min(best.frames, 3) - 1]; return best.input(s); }
+          }
+        }
       }
-      hold = [best[0], best[1], 4];
-      return { dx: best[0], dy: best[1] };
+      return cpu.next(s, 0);
     },
   };
 }

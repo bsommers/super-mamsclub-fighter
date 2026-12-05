@@ -1,0 +1,10 @@
+{
+  "id": "arcade-02-fencing-ferret",
+  "title": "Match 2: Fencing Ferret",
+  "p1": "ned",
+  "p2": "fencing-ferret",
+  "stage": "christmas-trees",
+  "cpuLevel": 2,
+  "rounds": 2,
+  "roundTime": 99
+}

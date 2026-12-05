@@ -1,4 +1,4 @@
-# Swarm manifest — <project>
+# Swarm manifest — Super Mams Club Fighter
 
 Single source of truth for the agent swarm. `node tools/swarm-tracker/bin/swarm-plan.mjs` turns this file into
 `docs/swarm/prompts/<id>.md` (preamble + task + role appendix) and `.tracker/plan.json`.
@@ -6,11 +6,11 @@ Agent header: `## id | model | phase | role | Name`, then an `owns:` line, then 
 Spawn each agent with: "Read {{root}}/docs/swarm/prompts/<id>.md and execute it exactly."
 
 ## @meta
-project: My Project
-tagline: One line about what is being built
+project: Super Mams Club Fighter
+tagline: 2.5D versus fighter, 12 rigged GLB fighters, three.js; contract-first parallel swarm
 
 ## @preamble
-You are subagent `{{id}}` ({{name}}) in a parallel swarm building **<project>** in `{{root}}`. Model tier: {{model}}.
+You are subagent `{{id}}` ({{name}}) in a parallel swarm building **Super Mams Club Fighter** in `{{root}}`. Model tier: {{model}}.
 
 Rules:
 1. `ARCHITECTURE.md` (and any shared definitions file) is the binding contract. Read only what your task needs: list the
@@ -43,9 +43,34 @@ Rules:
 
 Your task:
 
-## @role:example
-Role appendix: text added to the end of every prompt whose agent has role `example`. Delete if unused.
+## sim | sonnet | p1 | sim | Fighter engine, roster, CPU, ladder
+owns: src/lib/fighter2d.js, src/sim/**, src/data/**, src/levels/*.json, test/sim/**, test/lib/fighter2d.test.mjs, tools/frame-data.mjs, tools/sim-balance.mjs, docs/FRAME-DATA.md
+Build the deterministic fighter2d engine, 12-fighter roster, CPU levels 1-8, arcade ladder; botplay + balance gates (ARCHITECTURE §4).
 
-## hello | sonnet | p1 | example | Hello module
-owns: src/hello.js, test/hello.test.js
-Write `src/hello.js` exporting `hello(name)` per the contract, with a test.
+## assets | sonnet | p1 | assets | Asset library and new models
+owns: assets/**, tools/assets/**, ../super-mamsclub-fighter-assets/**
+Dedicated library, web-sized GLBs + canonical bone manifest, procedural Cujo/Kujo/Tripper Dipper/Toilet Hat (ARCHITECTURE §5).
+
+## view | sonnet | p1 | view | three.js view and pose system
+owns: src/render/**, test/render/**, tools/gallery/**
+Renderer, rig-neutral procedural poses, six stages, camera, fx, gallery (ARCHITECTURE §6).
+
+## shell | sonnet | p1 | shell | UI, input, audio
+owns: src/main.js, src/ui/**, src/input/**, src/audio/**, index.html, style.css, test/ui/**, test/input/**
+Screens, HUD, modes, input remap/gamepad/touch, procedural audio (ARCHITECTURE §7).
+
+## infra | sonnet | p1 | infra | Remote builds and VM profile
+owns: ../game-factory/tools/remote/**, ../game-factory/factory-core/remote/**
+run-remote.mjs + remote.* capabilities, game-dev VM profile.
+
+## balance | sonnet | p2 | sim | Matchup tuning
+owns: src/data/roster.js, docs/FRAME-DATA.md
+Bring every CPU-vs-CPU pairing within 75/25.
+
+## factory | sonnet | p2 | factory | Lift fighter genre into game-factory
+owns: ../game-factory/** (genre files)
+fighter2d/fighter-cpu libs, spec, fighter.* capabilities, pose-lib, build-pages, style preset, skills, learnings.
+
+## docs | sonnet | p2 | docs | Docs and GitHub Pages site
+owns: README.md, docs/**, docs/site/**, CHANGELOG.md, CREDITS.md, LICENSE
+Full docs, screenshots, demo video, Pages landing site.
